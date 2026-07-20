@@ -1,9 +1,11 @@
 """Base comum dos calculadores de indicadores PEARLS."""
 
-import pandas as pd
-import numpy as np
 from abc import ABC, abstractmethod
+
+import numpy as np
+import pandas as pd
 from loguru import logger
+
 from src.pearls.config.settings import config
 
 
