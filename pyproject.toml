@@ -1,0 +1,110 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pearls-ews"
+version = "0.1.0"
+description = "Pipeline reproduzível de engenharia de features PEARLS e modelagem de insolvência financeira para cooperativas de crédito brasileiras com dados públicos do Banco Central."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Alexsander Lopes Camargos", email = "alcamargos@vivaldi.net" },
+]
+keywords = [
+    "bacen",
+    "cosif",
+    "credit-cooperatives",
+    "credit-risk",
+    "data-science",
+    "early-warning-system",
+    "finance",
+    "financial-insolvency",
+    "machine-learning",
+    "pearls",
+    "risk-modeling",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "imbalanced-learn>=0.11.0",
+    "ipywidgets>=8.1.8",
+    "loguru>=0.7.3",
+    "matplotlib>=3.10.8",
+    "nbformat>=5.10.4",
+    "numpy>=2.3.5",
+    "optuna>=4.8.0",
+    "pandas>=3.0.1",
+    "pandera>=0.30.1",
+    "plotly>=6.6.0",
+    "pyarrow>=23.0.1",
+    "pydantic>=2.12.5",
+    "pydantic-settings>=2.13.1",
+    "pygam>=0.12.0",
+    "python-dotenv>=1.2.2",
+    "scikit-learn>=1.8.0",
+    "seaborn>=0.13.2",
+    "shap>=0.51.0",
+    "statsmodels>=0.14.6",
+    "xgboost>=3.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=26.3.1",
+    "line-profiler>=5.0.2",
+    "mypy>=1.20.0",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.1.0",
+    "pytest-mock>=3.15.1",
+]
+
+[project.scripts]
+tcc-pearls = "main:main"
+tcc-processing = "src.processing.pipeline:main"
+tcc-orchestration = "src.modeling.orchestration.cli:main"
+orchestration = "src.modeling.orchestration.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+pythonpath = ["."]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers --strict-config"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+omit = ["tests/*", "scripts/*", "notebook/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
