@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software or research material, please cite it as below."
+authors:
+  - family-names: "Camargos"
+    given-names: "Alexsander Lopes"
+    email: "alcamargos@vivaldi.net"
+    affiliation: "MBA em Data Science e Analytics, MBAs USP/Esalq"
+  - family-names: "Theodoro"
+    given-names: "Ricardo"
+    affiliation: "Universidade de São Paulo (USP) - Doutorando em Controladoria e Contabilidade"
+    address: "Avenida Bandeirantes, 3900 – Monte Alegre"
+    city: "Ribeirão Preto"
+    region: "São Paulo"
+    post-code: "14040-905"
+    country: "BR"
+title: "Predição de Insolvência no Sistema Cooperativo de Crédito Brasileiro via Machine Learning e Dados Públicos"
+version: 1.0.0
+date-released: 2024-05-22
+url: "https://github.com/alexcamargos/tcc-credit-union-ews-pearls"
+keywords:
+  - "machine learning"
+  - "cooperativas de crédito"
+  - "sistema pearls"
+  - "insolvência financeira"
+  - "if.data"
+  - "banco central do brasil"
+license: "GPL-3.0"
+repository-code: "https://github.com/alexcamargos/tcc-credit-union-ews-pearls"
