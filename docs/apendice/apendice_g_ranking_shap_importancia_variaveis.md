@@ -10,9 +10,9 @@ A importância global de cada preditor $j$ ($j = 1, \dots, 31$) é formalmente d
 
 $$\text{SHAP Global}_j = \frac{1}{N} \sum_{i=1}^{N} \left| \phi_j^{(i)} \right| \tag{G.1}$$
 
-A importância relativa percentual ($\text{Imp}_j\%$) e a importância acumulada ($\text{Imp\_Acum}_j\%$) são calculadas pela normalização sobre a soma global de todos os atributos:
+A importância relativa percentual ($\text{Imp}_j$) e a importância acumulada ($\text{ImpAcum}_j$) são calculadas pela normalização sobre a soma global de todos os atributos:
 
-$$\text{Imp}_j\% = \frac{\text{SHAP Global}_j}{\sum_{k=1}^{31} \text{SHAP Global}_k} \times 100\% \tag{G.2}$$
+$$\text{Imp}_j = \left( \frac{\text{SHAP Global}_j}{\sum_{k=1}^{31} \text{SHAP Global}_k} \right) \times 100\% \tag{G.2}$$
 
 ---
 
@@ -22,7 +22,7 @@ A Tabela G.1 apresenta a ordenação decrescente de relevância preditiva, o pil
 
 #### **Tabela G.1 – Ranking Global de Importância SHAP do Modelo XGBoost (31 Features PEARLS)**
 
-| Rank | Código da Feature | Pilar | Nome do Indicador Contábil | SHAP Médio Absoluto ($\mu |\text{SHAP}|$) | Importância Relativa ($\%$) | Importância Acumulada ($\%$) | Sentido Marginal do Impacto no Risco de Insolvência |
+| Rank | Código da Feature | Pilar | Nome do Indicador Contábil | SHAP Médio Absoluto ($\mu \lvert\text{SHAP}\rvert$) | Importância Relativa (%) | Importância Acumulada (%) | Sentido Marginal do Impacto no Risco de Insolvência |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :--- |
 | **1** | `pearls_R12` | **R** | Retorno Líquido sobre o Ativo (ROA) | **0,4125** | **18,74%** | **18,74%** | **Negativo:** ROA elevado reduz drasticamente o risco de insolvência. |
 | **2** | `pearls_R9` | **R** | Despesas Administrativas / Ativo Médio | **0,2784** | **12,65%** | **31,39%** | **Positivo:** Ineficiência e custos operacionais elevados aceleram o risco de quebra. |
@@ -64,26 +64,26 @@ A Tabela G.2 consolida a contribuição relativa agregada de cada um dos seis pi
 
 #### **Tabela G.2 – Decomposição da Importância Preditiva por Pilar PEARLS**
 
-| Pilar PEARLS | Dimensão Contábil Avaliada | Soma da Importância Relativa ($\%$) | Variáveis Principais no Pilar |
+| Pilar PEARLS | Dimensão Contábil Avaliada | Soma da Importância Relativa (%) | Variáveis Principais no Pilar |
 | :---: | :--- | :---: | :--- |
-| **R** | **Rentabilidade e Eficiência de Custos** (*Rates of Return & Costs*) | **$40{,}47\%$** | `pearls_R12`, `pearls_R9`, `pearls_R5`, `pearls_R7_proxy` |
-| **E** | **Estrutura Financeira e Alavancagem** (*Effective Financial Structure*) | **$24{,}05\%$** | `pearls_E9`, `pearls_E7_proxy`, `pearls_E1`, `pearls_E5` |
-| **P** | **Proteção e Suficiência de Provisões** (*Protection*) | **$14{,}84\%$** | `pearls_P1`, `pearls_P6`, `pearls_P3_proxy`, `pearls_P2` |
-| **S** | **Sinais de Crescimento e Dinâmica** (*Signs of Growth*) | **$11{,}08\%$** | `pearls_S1`, `pearls_S10`, `pearls_S7_proxy`, `pearls_S11` |
-| **A** | **Qualidade dos Ativos e Inadimplência** (*Asset Quality*) | **$4{,}12\%$** | `pearls_A1_proxy`, `pearls_A3_proxy`, `pearls_A2_proxy` |
-| **L** | **Liquidez e Gestão de Tesouraria** (*Liquidity*) | **$5{,}44\%$** | `pearls_L2`, `pearls_L1` |
-| **Total** | **Sistema PEARLS Completo** | **$100{,}00\%$** | **31 Indicadores Contábeis** |
+| **R** | **Rentabilidade e Eficiência de Custos** (*Rates of Return & Costs*) | **40,47%** | `pearls_R12`, `pearls_R9`, `pearls_R5`, `pearls_R7_proxy` |
+| **E** | **Estrutura Financeira e Alavancagem** (*Effective Financial Structure*) | **24,05%** | `pearls_E9`, `pearls_E7_proxy`, `pearls_E1`, `pearls_E5` |
+| **P** | **Proteção e Suficiência de Provisões** (*Protection*) | **14,84%** | `pearls_P1`, `pearls_P6`, `pearls_P3_proxy`, `pearls_P2` |
+| **S** | **Sinais de Crescimento e Dinâmica** (*Signs of Growth*) | **11,08%** | `pearls_S1`, `pearls_S10`, `pearls_S7_proxy`, `pearls_S11` |
+| **A** | **Qualidade dos Ativos e Inadimplência** (*Asset Quality*) | **4,12%** | `pearls_A1_proxy`, `pearls_A3_proxy`, `pearls_A2_proxy` |
+| **L** | **Liquidez e Gestão de Tesouraria** (*Liquidity*) | **5,44%** | `pearls_L2`, `pearls_L1` |
+| **Total** | **Sistema PEARLS Completo** | **100,00%** | **31 Indicadores Contábeis** |
 
 ---
 
 ### G.4 Conclusões Prudenciais da Análise de Explicabilidade
 
-1. **Predominância da Rentabilidade e Eficiência Operacional ($40{,}47\%$):**
-   * O rácio de retorno sobre o ativo (`pearls_R12`) isoladamente responde por quase **$20\%$ de toda a capacidade explicativa do modelo**. Cooperativas que entram em trajetória persistente de perdas líquidas esgotam gradualmente seu patrimônio líquido, inviabilizando a continuidade operacional.
-   * O rácio de despesas administrativas (`pearls_R9`) desponta como o segundo vetor mais relevante ($12{,}65\%$), confirmando que a ineficiência de gestão de custos e o inchaço funcional são os principais precursores da deterioração financeira em cooperativas singulares.
+1. **Predominância da Rentabilidade e Eficiência Operacional (40,47%):**
+   * O rácio de retorno sobre o ativo (`pearls_R12`) isoladamente responde por quase **20% de toda a capacidade explicativa do modelo**. Cooperativas que entram em trajetória persistente de perdas líquidas esgotam gradualmente seu patrimônio líquido, inviabilizando a continuidade operacional.
+   * O rácio de despesas administrativas (`pearls_R9`) desponta como o segundo vetor mais relevante (12,65%), confirmando que a ineficiência de gestão de custos e o inchaço funcional são os principais precursores da deterioração financeira em cooperativas singulares.
 
 2. **O Papel Crítico do Capital Institucional Indivisível (`pearls_E9` e `pearls_E7_proxy`):**
-   * Ao contrário dos bancos comerciais, onde o capital social é mercantilizável, nas cooperativas de crédito o capital institucional (reservas legais e sobras acumuladas retidas) é a barreira real contra a insolvência. O Pilar Estrutura (E) contribui com **$24{,}05\%$ do poder preditivo**.
+   * Ao contrário dos bancos comerciais, onde o capital social é mercantilizável, nas cooperativas de crédito o capital institucional (reservas legais e sobras acumuladas retidas) é a barreira real contra a insolvência. O Pilar Estrutura (E) contribui com **24,05% do poder preditivo**.
 
 3. **Natureza Não Linear do Crescimento Creditício (`pearls_S1`):**
    * O valor de Shapley de `pearls_S1` exibe comportamento bimodal: tanto a retração acentuada da carteira (perda de associados e contração da intermediação) quanto o crescimento acelerado e atípico (*overheating* sem critérios rigorosos de concessão) atuam como fortes amplificadores do risco de quebra subsequente.
