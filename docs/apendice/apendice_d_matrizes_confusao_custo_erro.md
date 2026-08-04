@@ -13,7 +13,7 @@ Em modelos de predição de insolvência bancária e cooperativa, a assunção c
 
 Formaliza-se a **Função de Custo Total Regulatório ($C_{\text{Total}}$)** ponderada pela relação de penalidade $w_{\text{cost}} = 10:1$, conforme a Equação (D.1):
 
-$$C_{\text{Total}} = c_{\text{FN}} \cdot \text{FN} + c_{\text{FP}} \cdot \text{FP} = 10 \cdot \text{FN} + 1 \cdot \text{FP} \tag{D.1}$$
+$$C_{\text{Total}} = c_{\text{FN}} \cdot \text{FN} + c_{\text{FP}} \cdot \text{FP} = 10 \cdot \text{FN} + 1 \cdot \text{FP} \qquad \text{(D.1)}$$
 
 onde:
 * $\text{FN}$ é a quantidade absoluta de instituições insolventes não detectadas;
