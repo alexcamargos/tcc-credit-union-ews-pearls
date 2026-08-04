@@ -8,11 +8,11 @@ Este apêndice documenta o ranking exaustivo de explicabilidade global (*eXplain
 
 A importância global de cada preditor $j$ ($j = 1, \dots, 31$) é formalmente definida pela média da magnitude absoluta dos valores de atribuição local de Shapley ($\phi_j^{(i)}$) calculados sobre todas as $N$ instâncias do conjunto de avaliação independente, conforme a Equação (G.1):
 
-$$\text{SHAP Global}_j = \frac{1}{N} \sum_{i=1}^{N} \left| \phi_j^{(i)} \right| \tag{G.1}$$
+$$\text{SHAP Global}_j = \frac{1}{N} \sum_{i=1}^{N} \left| \phi_j^{(i)} \right| \qquad \text{(G.1)}$$
 
 A importância relativa percentual ($\text{Imp}_j$) e a importância acumulada ($\text{ImpAcum}_j$) são calculadas pela normalização sobre a soma global de todos os atributos:
 
-$$\text{Imp}_j = \left( \frac{\text{SHAP Global}_j}{\sum_{k=1}^{31} \text{SHAP Global}_k} \right) \times 100\% \tag{G.2}$$
+$$\text{Imp}_j = \left( \frac{\text{SHAP Global}_j}{\sum_{k=1}^{31} \text{SHAP Global}_k} \right) \times 100\% \qquad \text{(G.2)}$$
 
 ---
 
