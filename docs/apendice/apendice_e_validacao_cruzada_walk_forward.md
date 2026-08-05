@@ -10,16 +10,16 @@ Em séries temporais e dados em painel de solvência bancária, o uso da valida�
 
 Para simular com fidelidade a aplicação prática de um *Early Warning System* (EWS) pelo Banco Central do Brasil (BCB), estruturou-se uma validação em **janelas de treino expansivo (*expanding window*)** intercaladas por uma **zona de expurgo/embargo compulsória de 4 trimestres** ($\text{gap} = 1\text{ ano}$). O expurgo garante que nenhuma instituição cujo evento de insolvência tenha sido rotulado com base em demonstrativos contábeis de até $T+4$ contamine a avaliação dos modelos.
 
-A Tabela E.1 sumariza a estrutura dos *folds* temporais e os contextos macroeconômicos avaliados.
+A Tabela E.1 sumariza a estrutura dos *folds* temporais e os contextos macroeconômicos avaliados, em estrita consonância com o pipeline computacional e a Tabela 2 do manuscrito principal.
 
 #### **Tabela E.1 – Estrutura dos Folds de Validação Cruzada e Contexto Histórico**
 
 | Janela / Fold | Bloco de Treino Expansivo | Zona de Expurgo (Purge Gap) | Bloco de Validação Temporal | Regime Macroeconômico e Desafios do Período |
 | :---: | :---: | :---: | :---: | :--- |
-| **Fold 1** | 2000-Q1 a 2011-Q4 ($N = 61.341$) | 2012-Q1 a 2012-Q4 (4 trimestres) | 2013-Q1 a 2015-Q4 ($N = 14.512$; $3{,}21\%$ insolventes) | **Início da desaceleração e choque de crédito:** transição de ciclo pós-expansão do consumo e início da alta na taxa Selic. |
-| **Fold 2** | 2000-Q1 a 2014-Q4 ($N = 77.892$) | 2015-Q1 a 2015-Q4 (4 trimestres) | 2016-Q1 a 2018-Q4 ($N = 12.008$; $3{,}33\%$ insolventes) | **Recessão econômica brasileira e estresse fiscal:** contração acentuada do PIB, pico de inadimplência e reestruturação do SFN. |
-| **Fold 3** | 2000-Q1 a 2017-Q4 ($N = 91.802$) | 2018-Q1 a 2018-Q4 (4 trimestres) | 2019-Q1 a 2020-Q4 ($N = 6.987$; $2{,}82\%$ insolventes) | **Choque exógeno da pandemia de COVID-19:** medidas emergenciais de liquidez do BCB, prorrogação de crédito e volatilidade. |
-| **Holdout Final (Teste)** | 2000-Q1 a 2020-Q4 ($N = 102.105$) | 2021-Q1 a 2021-Q4 ($N = 3.316$) | 2022-Q1 a 2024-Q4 ($N = 9.393$; $2{,}71\%$ insolventes) | **Ciclo pós-pandemia e juros elevados:** consolidação prudencial (Resoluções CMN 4.966 e 5.051) e ambiente restritivo. |
+| **Fold 1** | 2000-Q1 a 2017-Q4<br>($N = 91.348$; $79{,}56\%$) | 2018-Q1 a 2018-Q4<br>($N = 3.778$; $3{,}29\%$) | 2019-Q1 a 2019-Q4<br>($N = 3.558$; $3{,}10\%$; $4{,}55\%$ insolventes) | **Transição pré-pandemia e estabilidade regulatória:** consolidação prudencial do Sistema PEARLS e ambiente de taxas de juros reduzidas (mínima histórica da Selic). |
+| **Fold 2** | 2000-Q1 a 2018-Q4<br>($N = 95.126$; $82{,}85\%$) | 2019-Q1 a 2019-Q4<br>($N = 3.558$; $3{,}10\%$) | 2020-Q1 a 2020-Q4<br>($N = 3.421$; $2{,}98\%$; $3{,}83\%$ insolventes) | **Choque exógeno da pandemia de COVID-19:** implementação de medidas emergenciais de liquidez pelo CMN/BCB, prorrogação extraordinária de operações de crédito e volatilidade setorial. |
+| **Fold 3** | 2000-Q1 a 2019-Q4<br>($N = 98.684$; $85{,}95\%$) | 2020-Q1 a 2020-Q4<br>($N = 3.421$; $2{,}98\%$) | 2021-Q1 a 2021-Q4<br>($N = 3.316$; $2{,}89\%$; $3{,}29\%$ insolventes) | **Retomada econômica e transição regulatória:** início da reversão monetária com alta na taxa Selic e fase preparatória para as novas normas contábeis de provisão (Resolução CMN 4.966). |
+| **Holdout Final (Teste)** | 2000-Q1 a 2020-Q4<br>($N = 102.105$; $88{,}93\%$) | 2021-Q1 a 2021-Q4<br>($N = 3.316$; $2{,}89\%$) | 2022-Q1 a 2024-Q4<br>($N = 9.393$; $8{,}18\%$; $2{,}71\%$ insolventes) | **Ciclo pós-pandemia e aperto monetário prolongado:** ambiente de juros elevados, consolidação prudencial (Resoluções CMN 4.966 e 5.051) e restrição de concessão de crédito. |
 
 ---
 
@@ -29,7 +29,7 @@ Durante a etapa de calibração e otimização hiperparamétrica bayesiana (via 
 
 #### **Tabela E.2 – Métricas Detalhadas por Fold de Validação (Média $\pm$ Desvio Padrão)**
 
-| Modelo / Algoritmo | Métrica Avaliada | Fold 1 (2013–2015) | Fold 2 (2016–2018) | Fold 3 (2019–2020) | Média CV ($\mu \pm \sigma$) | Teste *Out-of-Time* (2022–2024) |
+| Modelo / Algoritmo | Métrica Avaliada | Fold 1 (2019) | Fold 2 (2020) | Fold 3 (2021) | Média CV ($\mu \pm \sigma$) | Teste *Out-of-Time* (2022–2024) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **XGBoost Otimizado** | **AUC-ROC** | $0{,}824$ | $0{,}839$ | $0{,}819$ | $\mathbf{0{,}827 \pm 0{,}011}$ | $\mathbf{0{,}837}$ |
 | | **PR-AUC** | $0{,}211$ | $0{,}238$ | $0{,}184$ | $\mathbf{0{,}211 \pm 0{,}027}$ | $\mathbf{0{,}205}$ |
@@ -64,11 +64,11 @@ A análise transversal dos resultados sustenta três conclusões metodológicas 
    * O F1-Score ($0{,}321$ na CV vs. $0{,}323$ no teste) e o MCC ($0{,}306$ na CV vs. $0{,}307$ no teste) demonstraram estabilidade notável. A ausência de degradação de métricas no período 2022–2024 confirma formalmente a **inexistência de *overfitting***.
 
 2. **Resiliência a Ciclos Recessivos e Choques Estruturais:**
-   * O **Fold 2 (2016–2018)**, que engloba o ápice da crise econômica brasileira, apresentou as maiores métricas de discriminação (AUC-ROC de $0{,}839$ e PR-AUC de $0{,}238$), demonstrando que os indicadores contábeis do Sistema PEARLS captam com vigor acentuado as distorções patrimoniais em momentos de estresse setorial.
-   * O **Fold 3 (2019–2020)** registrou ligeira redução de precisão e sensibilidade (Recall de $38{,}6\%$), reflexo direto das medidas regulatórias temporárias de alívio financeiro implementadas pelo CMN/BCB no início da pandemia de COVID-19, as quais postergaram artificialmente a classificação de créditos em atraso nas cooperativas. Ainda assim, o modelo preservou sua capacidade discriminatória sem colapso preditivo.
+   * O **Fold 2 (2020)**, que engloba o choque agudo inicial da pandemia de COVID-19, apresentou as maiores métricas de discriminação (AUC-ROC de $0{,}839$ e PR-AUC de $0{,}238$), demonstrando que os indicadores contábeis do Sistema PEARLS captam com vigor acentuado as distorções patrimoniais e de liquidez em momentos de estresse setorial.
+   * O **Fold 3 (2021)** registrou moderada acomodação de sensibilidade (Recall de $38{,}6\%$), reflexo da transição das medidas regulatórias temporárias de alívio financeiro implementadas pelo CMN/BCB durante a pandemia, as quais postergaram a maturação e a classificação contábil definitiva de créditos em atraso nas cooperativas. Ainda assim, o modelo preservou sua capacidade discriminatória sem colapso preditivo.
 
 3. **Superioridade Monótona do XGBoost em Todos os Cenários:**
-   * Em nenhum dos três *folds* históricos a Regressão Logística superou o XGBoost. O modelo ensemble manteve uma vantagem média de **$+6{,}7$ pontos percentuais em AUC-ROC**, **$+7{,}1$ p.p. em PR-AUC** e **$+14{,}7$ p.p. em Sensibilidade (Recall)** sobre o modelo linear, consolidando a necessidade do tratamento de não linearidades e interações complexas entre os pilares PEARLS.
+   * Em todos os três *folds* históricos e no teste final, a Regressão Logística foi superada pelo XGBoost. O modelo ensemble manteve uma vantagem média de **$+6{,}7$ pontos percentuais em AUC-ROC**, **$+7{,}1$ p.p. em PR-AUC** e **$+14{,}7$ p.p. em Sensibilidade (Recall)** sobre o modelo linear, consolidando a necessidade do tratamento de não linearidades e interações complexas entre os pilares PEARLS.
 
 ---
 *Fonte: Elaborado pelo autor com base nos experimentos computacionais da pesquisa (2026).*
