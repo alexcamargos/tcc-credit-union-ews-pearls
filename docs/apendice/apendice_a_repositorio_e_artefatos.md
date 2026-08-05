@@ -10,7 +10,7 @@ Todos os scripts de extração automatizada de dados contábeis, rotinas de pré
 
 * **Repositório Oficial (GitHub):** [https://github.com/alexcamargos/tcc-credit-union-ews-pearls](https://github.com/alexcamargos/tcc-credit-union-ews-pearls)
 * **Identificador de Citação Científica:** Registrado conforme especificação internacional `CITATION.cff`.
-* **Licença:** MIT License (livre utilização para fins acadêmicos e científicos).
+* **Licença:** GNU General Public License v3.0 (GPLv3) (código aberto com garantia de liberdade e rastreabilidade científica).
 
 ---
 
@@ -33,15 +33,16 @@ tcc-credit-union-ews-pearls/
 │   └── REPRODUTIBILIDADE.md            # Guia de replicação estrita de experimentos
 ├── notebook/                           # Cadernos Jupyter para exploração e visualização
 │   ├── 01_data_extraction/             # Coleta automatizada via APIs e web scrapers
-│   ├── 02_feature_engineering/         # Construção das 31 variáveis PEARLS
+│   ├── 02_feature_engineering/         # Construção dos indicadores do Sistema PEARLS
 │   └── 03_modeling/                    # Baseline, tuning bayesiano e análises SHAP
 ├── src/                                # Código-fonte modular da biblioteca Python
 │   ├── data/                           # Módulos de ingestão e download do IF.data
 │   ├── processing/                     # Limpeza, unificação COSIF e controle de missing
 │   ├── pearls/                         # Motor contábil de cálculo dos índices PEARLS
-│   │   ├── calculators/                # Funções de cálculo para cada pilar (P, E, A, R, L, S)
+│   │   ├── config/                     # Mapeamento de contas e constantes contábeis
+│   │   ├── features/                   # Calculadores para cada pilar (P, E, A, R, L, S)
 │   │   ├── groups.py                   # Definição e agrupamento canônico das features
-│   │   └── schema.py                   # Validação de esquemas com Pandera
+│   │   └── pipeline.py                 # Pipeline de orquestração das features PEARLS
 │   └── modeling/                       # Pipeline de Machine Learning e EWS
 │       ├── data/                       # Split temporal purgado e embargo (split.py)
 │       ├── evaluation/                 # Métricas de custo regulatório e XAI (metrics.py, visualizer.py)
