@@ -64,7 +64,7 @@ graph TD
     R --> R2["Exigência de aporte de capital ou plano de saneamento"]
     R --> R3["Comunicação preventiva e provisionamento no FGCoop"]
     
-    O --> O1["Auditoria remota focada nos pilares R12, R9 e E9"]
+    O --> O1["Auditoria remota focada nos indicadores R12, R9 e E3"]
     O --> O2["Revisão trimestral de metas de contenção de custos"]
     
     Y --> Y1["Acompanhamento automático via painel do BCB"]
@@ -78,7 +78,7 @@ graph TD
 * **Ação Recomendada:** Inclusão automática em lista de observação trimestral; notificação preventiva à Cooperativa Central e envio de questionário de conformidade de governança.
 
 #### **2. Nível 2: Alerta Laranja ($0{,}40 \le \hat{p} < 0{,}70$ — Supervisão Especial / Ponto Oficial)**
-* **Objetivo:** Conter a perda de capital próprio (`pearls_E9`) e a escalada da inadimplência oculta (`pearls_P1`, `pearls_A1_proxy`).
+* **Objetivo:** Conter a perda de capital próprio (`pearls_E7_proxy`), a desvalorização de ativos (`pearls_E3`) e a escalada da inadimplência oculta (`pearls_A3_proxy`, `pearls_A1_proxy`, `pearls_P6_proxy`).
 * **Ação Recomendada:** Auditoria remota aprofundada; solicitação formal de Plano de Recuperação de Solvência; restrição temporária à expansão desmedida de novas carteiras de crédito sem garantias reais.
 
 #### **3. Nível 3: Alerta Vermelho ($\hat{p} \ge 0{,}70$ — Intervenção Iminente / Risco Crítico)**
