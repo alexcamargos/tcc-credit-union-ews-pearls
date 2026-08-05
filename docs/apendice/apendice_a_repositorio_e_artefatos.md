@@ -9,8 +9,8 @@ Este apêndice documenta o repositório institucional de código-fonte aberto, a
 Todos os scripts de extração automatizada de dados contábeis, rotinas de pré-processamento, engenharia de atributos do Sistema PEARLS, orquestração de experimentos de *Machine Learning*, calibração hiperparamétrica bayesiana (Optuna) e geração de gráficos de explicabilidade (SHAP) estão disponibilizados publicamente sob licença de código aberto.
 
 * **Repositório Oficial (GitHub):** [https://github.com/alexcamargos/tcc-credit-union-ews-pearls](https://github.com/alexcamargos/tcc-credit-union-ews-pearls)
-* **Identificador de Citação Científica:** Registrado conforme especificação internacional `CITATION.cff`.
-* **Licença:** GNU General Public License v3.0 (GPLv3) (código aberto com garantia de liberdade e rastreabilidade científica).
+* **Identificador de Citação Científica:** Registrado conforme especificação internacional [`CITATION.cff`](../../CITATION.cff).
+* **Licença:** [GNU General Public License v3.0 (GPL-3.0)](../../LICENSE) (código aberto com garantia de liberdade de uso, modificação, redistribuição e rastreabilidade científica integral).
 
 ---
 
