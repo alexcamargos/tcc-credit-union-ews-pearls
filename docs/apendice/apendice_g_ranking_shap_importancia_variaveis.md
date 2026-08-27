@@ -27,16 +27,16 @@ A Tabela G.1 apresenta a ordenação decrescente de relevância preditiva, o pil
 
 | Rank | Código da Feature | Pilar | Nome do Indicador Contábil | SHAP Médio Absoluto ($\mu \lvert\text{SHAP}\rvert$) | Importância Relativa (%) | Importância Acumulada (%) | Sentido Marginal do Impacto no Risco de Insolvência |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :--- |
-| **1** | `pearls_R12` | **R** | Retorno Líquido sobre o Ativo (ROA) | **0,3592** | **12,79%** | **12,79%** | **Negativo:** ROA elevado reduz drasticamente o risco de insolvência. |
-| **2** | `pearls_R9` | **R** | Despesas Administrativas e Pessoal / Ativo Médio | **0,3449** | **12,28%** | **25,07%** | **Positivo:** Ineficiência operacional e custos estruturais aceleram a quebra. |
-| **3** | `pearls_E3` | **E** | Títulos e Valores Mobiliários / Ativo Total | **0,2201** | **7,84%** | **32,91%** | **Negativo/Não linear:** Escassez de liquidez remunerada eleva vulnerabilidade. |
-| **4** | `pearls_R5` | **R** | Custo de Captação dos Depósitos | **0,1595** | **5,68%** | **38,59%** | **Positivo:** Custo excessivo para remunerar e reter depósitos corrói margens. |
-| **5** | `pearls_E7_proxy` | **E** | Patrimônio Líquido Total / Ativo Total | **0,1561** | **5,56%** | **44,15%** | **Negativo:** Baixa capitalização própria expõe a instituição a choques. |
-| **6** | `pearls_A3_proxy` | **A** | Financiamento de Ativos Não Geradores | **0,1363** | **4,85%** | **49,00%** | **Negativo:** Déficit de recursos gratuitos para ativos não rentáveis eleva risco. |
-| **7** | `pearls_S7_proxy` | **S** | Crescimento do Patrimônio Líquido | **0,1263** | **4,50%** | **53,50%** | **Negativo:** Descapitalização contínua antecipa insolvência estrutural. |
-| **8** | `pearls_R6` | **R** | Custo de Empréstimos e Repasses | **0,1225** | **4,36%** | **57,86%** | **Positivo:** Dependência de captações externas onerosas amplia perdas. |
-| **9** | `pearls_E5` | **E** | Depósitos dos Membros / Ativo Total | **0,1221** | **4,35%** | **62,21%** | **Negativo:** Base sólida de depósitos confere estabilidade financeira. |
-| **10** | `pearls_S11` | **S** | Crescimento do Ativo Total | **0,1196** | **4,26%** | **66,47%** | **Não linear:** Encolhimento de balanço ou expansão desmedida elevam risco. |
+| **1** | `pearls_R12` | **R** | Retorno Líquido sobre o Ativo (ROA) | **0,3689** | **13,10%** | **13,10%** | **Negativo:** ROA elevado reduz drasticamente o risco de insolvência. |
+| **2** | `pearls_R9` | **R** | Despesas Administrativas e Pessoal / Ativo Médio | **0,3422** | **12,20%** | **25,30%** | **Positivo:** Ineficiência operacional e custos estruturais aceleram a quebra. |
+| **3** | `pearls_E3` | **E** | Títulos e Valores Mobiliários / Ativo Total | **0,2149** | **7,60%** | **32,90%** | **Negativo/Não linear:** Escassez de liquidez remunerada eleva vulnerabilidade. |
+| **4** | `pearls_R5` | **R** | Custo de Captação dos Depósitos | **0,1569** | **5,60%** | **38,50%** | **Positivo:** Custo excessivo para remunerar e reter depósitos corrói margens. |
+| **5** | `pearls_E7_proxy` | **E** | Patrimônio Líquido Total / Ativo Total | **0,1550** | **5,50%** | **44,00%** | **Negativo:** Baixa capitalização própria expõe a instituição a choques. |
+| **6** | `pearls_A3_proxy` | **A** | Financiamento de Ativos Não Geradores | **0,1355** | **4,80%** | **48,80%** | **Negativo:** Déficit de recursos gratuitos para ativos não rentáveis eleva risco. |
+| **7** | `pearls_E5` | **E** | Depósitos dos Membros / Ativo Total | **0,1273** | **4,50%** | **53,30%** | **Negativo:** Base sólida de depósitos confere estabilidade financeira. |
+| **8** | `pearls_S7_proxy` | **S** | Crescimento do Patrimônio Líquido | **0,1224** | **4,40%** | **57,70%** | **Negativo:** Descapitalização contínua antecipa insolvência estrutural. |
+| **9** | `pearls_S11` | **S** | Crescimento do Ativo Total | **0,1224** | **4,40%** | **62,10%** | **Não linear:** Encolhimento de balanço ou expansão desmedida elevam risco. |
+| **10** | `pearls_R6` | **R** | Custo de Empréstimos e Repasses | **0,1219** | **4,30%** | **66,40%** | **Positivo:** Dependência de captações externas onerosas amplia perdas. |
 | **11** | `pearls_S5` | **S** | Crescimento dos Depósitos dos Membros | **0,0988** | **3,52%** | **69,99%** | **Negativo:** Fuga silenciosa de depósitos precipita crise de confiança. |
 | **12** | `pearls_R1` | **R** | Rendimento da Carteira de Crédito | **0,0953** | **3,39%** | **73,38%** | **Negativo:** Baixo spread e taxas defasadas reduzem geração de sobras. |
 | **13** | `pearls_P6_proxy` | **P** | Margem de Solvência Ampliada | **0,0915** | **3,26%** | **76,64%** | **Negativo:** Deterioração do capital não comprometido aumenta risco de quebra. |
@@ -73,10 +73,10 @@ A Tabela G.2 consolida a contribuição relativa agregada de cada um dos seis pi
 
 | Pilar PEARLS | Dimensão Contábil Avaliada | Soma da Importância Relativa (%) | Variáveis Principais no Pilar |
 | :---: | :--- | :---: | :--- |
-| **R** | **Rentabilidade e Eficiência de Custos** (*Rates of Return & Costs*) | **41,12%** | `pearls_R12` (12,79%), `pearls_R9` (12,28%), `pearls_R5` (5,68%), `pearls_R6` (4,36%), `pearls_R1` (3,39%) |
-| **E** | **Estrutura Financeira e Alavancagem** (*Effective Financial Structure*) | **21,51%** | `pearls_E3` (7,84%), `pearls_E7_proxy` (5,56%), `pearls_E5` (4,35%), `pearls_E1` (2,77%) |
-| **S** | **Sinais de Crescimento e Dinâmica** (*Signs of Growth*) | **16,85%** | `pearls_S7_proxy` (4,50%), `pearls_S11` (4,26%), `pearls_S5` (3,52%), `pearls_S1` (2,37%) |
-| **A** | **Qualidade dos Ativos e Inadimplência** (*Asset Quality*) | **8,06%** | `pearls_A3_proxy` (4,85%), `pearls_A1_proxy` (2,87%), `pearls_A2` (0,34%) |
+| **R** | **Rentabilidade e Eficiência de Custos** (*Rates of Return & Costs*) | **41,12%** | `pearls_R12` (13,10%), `pearls_R9` (12,20%), `pearls_R5` (5,60%), `pearls_R6` (4,30%), `pearls_R1` (3,39%) |
+| **E** | **Estrutura Financeira e Alavancagem** (*Effective Financial Structure*) | **21,51%** | `pearls_E3` (7,60%), `pearls_E7_proxy` (5,50%), `pearls_E5` (4,50%), `pearls_E1` (2,77%) |
+| **S** | **Sinais de Crescimento e Dinâmica** (*Signs of Growth*) | **16,85%** | `pearls_S7_proxy` (4,40%), `pearls_S11` (4,40%), `pearls_S5` (3,52%), `pearls_S1` (2,37%) |
+| **A** | **Qualidade dos Ativos e Inadimplência** (*Asset Quality*) | **8,06%** | `pearls_A3_proxy` (4,80%), `pearls_A1_proxy` (2,87%), `pearls_A2` (0,34%) |
 | **P** | **Proteção e Suficiência de Provisões** (*Protection*) | **6,25%** | `pearls_P6_proxy` (3,26%), `pearls_P4_proxy` (1,74%), `pearls_P1` (0,93%), `pearls_P2` (0,32%) |
 | **L** | **Liquidez e Gestão de Tesouraria** (*Liquidity*) | **6,22%** | `pearls_L3` (3,05%), `pearls_L2_proxy` (1,97%), `pearls_L1` (1,20%) |
 | **Total** | **Sistema PEARLS Completo** | **100,00%** | **Conjunto Integral de Indicadores PEARLS** |
@@ -86,14 +86,14 @@ A Tabela G.2 consolida a contribuição relativa agregada de cada um dos seis pi
 ### G.4 Conclusões Prudenciais da Análise de Explicabilidade
 
 1. **Predominância Absoluta da Rentabilidade e Eficiência Operacional (Pilar R — 41,12%):**
-   * O rácio de retorno sobre o ativo (`pearls_R12`) e o indicador de despesas administrativas/pessoal (`pearls_R9`) despontam conjuntamente no topo do ranking global, respondendo por **$25,07\%$ de toda a capacidade preditiva do modelo**. Cooperativas que entram em trajetória persistente de perdas líquidas ou enfrentam sobrecarga de custos estruturais esgotam gradualmente seu capital, constituindo o principal vetor precursor da falência cooperativa.
-   * O custo de captação de depósitos (`pearls_R5`, 5,68%) e o custo de captações externas (`pearls_R6`, 4,36%) confirmam que a perda de margem financeira decorrente de custos excessivos de *funding* precipita a deterioração da solvência.
+   * O rácio de retorno sobre o ativo (`pearls_R12`) e o indicador de despesas administrativas/pessoal (`pearls_R9`) despontam conjuntamente no topo do ranking global, respondendo por **$25,30\%$ de toda a capacidade preditiva do modelo**. Cooperativas que entram em trajetória persistente de perdas líquidas ou enfrentam sobrecarga de custos estruturais esgotam gradualmente seu capital, constituindo o principal vetor precursor da falência cooperativa.
+   * O custo de captação de depósitos (`pearls_R5`, 5,60%) e o custo de captações externas (`pearls_R6`, 4,30%) confirmam que a perda de margem financeira decorrente de custos excessivos de *funding* precipita a deterioração da solvência.
 
 2. **O Papel Estrutural do Patrimônio e da Carteira de Investimentos (Pilar E — 21,51%):**
-   * A composição de títulos e valores mobiliários (`pearls_E3`, 7,84%) e o patrimônio líquido total (`pearls_E7_proxy`, 5,56%) demonstram que reservas patrimoniais robustas e alocação prudente em títulos de liquidez são barreiras indispensáveis para a absorção de perdas inesperadas.
+   * A composição de títulos e valores mobiliários (`pearls_E3`, 7,60%) e o patrimônio líquido total (`pearls_E7_proxy`, 5,50%) demonstram que reservas patrimoniais robustas e alocação prudente em títulos de liquidez são barreiras indispensáveis para a absorção de perdas inesperadas.
 
 3. **Sinais de Dinâmica e Descapitalização (Pilar S — 16,85%):**
-   * A descapitalização expressa pela retração do patrimônio líquido (`pearls_S7_proxy`, 4,50%), a instabilidade de crescimento do ativo (`pearls_S11`, 4,26%) e a contração nos depósitos dos associados (`pearls_S5`, 3,52%) atuam como os primeiros sinais dinâmicos (*early warnings*) captados pelo modelo antes da manifestação de atrasos críticos na carteira.
+   * A descapitalização expressa pela retração do patrimônio líquido (`pearls_S7_proxy`, 4,40%), a instabilidade de crescimento do ativo (`pearls_S11`, 4,40%) e a contração nos depósitos dos associados (`pearls_S5`, 3,52%) atuam como os primeiros sinais dinâmicos (*early warnings*) captados pelo modelo antes da manifestação de atrasos críticos na carteira.
 
 ---
 *Fonte: Elaborado pelo autor com base nos resultados das simulações computacionais e cálculos de TreeSHAP da pesquisa (2026).*
