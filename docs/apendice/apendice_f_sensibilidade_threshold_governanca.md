@@ -20,13 +20,13 @@ A Tabela F.1 expõe a curva de transição das métricas operacionais no conjunt
 | **0,20** | $1.462$ | $206$ | $49$ | $80{,}78\%$ | $14{,}09\%$ | $0{,}240$ | $0{,}412$ | $0{,}258$ | $1.746$ | **Conservador:** Auditoria preventiva ampla |
 | **0,30** | $895$ | $171$ | $84$ | $67{,}06\%$ | $19{,}11\%$ | $0{,}297$ | $0{,}445$ | $0{,}291$ | $1.564$ | **Preventivo Estendido:** Foco em mitigação sistêmica |
 | **0,40** | $567$ | $136$ | $119$ | $53{,}33\%$ | $23{,}99\%$ | $0{,}331$ | $0{,}425$ | $0{,}309$ | $1.621$ | **Equilíbrio Prudencial:** Baixo custo regulatório |
-| **0,5057\*** | **396** | **105** | **150** | **41,18%** | **26,52%** | **0,323** | **0,371** | **0,307** | **1.791** | **Ponto Operacional Oficial (Custo 10:1 calibrado na CV)** |
+| **0,2962\*** | **396** | **105** | **150** | **41,18%** | **26,52%** | **0,323** | **0,371** | **0,307** | **1.791** | **Ponto Operacional Oficial (Custo 10:1 calibrado na CV)** |
 | **0,60** | $248$ | $78$ | $177$ | $30{,}59\%$ | $31{,}45\%$ | $0{,}310$ | $0{,}308$ | $0{,}290$ | $1.940$ | **Otimização de Equipes:** Alta precisão de auditoria |
 | **0,70** | $134$ | $51$ | $204$ | $20{,}00\%$ | $38{,}06\%$ | $0{,}262$ | $0{,}220$ | $0{,}261$ | $2.123$ | **Supervisão Restritiva:** Recursos humanos limitados |
 | **0,80** | $62$ | $29$ | $226$ | $11{,}37\%$ | $46{,}77\%$ | $0{,}183$ | $0{,}133$ | $0{,}219$ | $2.293$ | **Intervenção Iminente:** Alta probabilidade de quebra |
 | **0,90** | $18$ | $11$ | $244$ | $4{,}31\%$ | $61{,}11\%$ | $0{,}081$ | $0{,}052$ | $0{,}155$ | $2.447$ | **Liquidação Imediata:** Casos extremos e críticos |
 
-*\*Nota: $\tau = 0{,}5057$ foi o limiar rigorosamente fixado a partir da calibração média na validação cruzada out-of-time.*
+*\*Nota: $\tau = 0{,}2962$ foi o limiar rigorosamente fixado a partir da calibração média na validação cruzada out-of-time.*
 
 ---
 
