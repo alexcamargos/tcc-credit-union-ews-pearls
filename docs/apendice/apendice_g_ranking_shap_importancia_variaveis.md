@@ -1,29 +1,29 @@
-# Apêndice G – Ranking Completo de Importância das Variáveis (SHAP Global): Transparência Exaustiva de XAI para todas as 32 Features
+# Apêndice G – Ranking Completo de Importância das Variáveis (SHAP Global): Transparência Exaustiva de XAI para todas as 35 Features
 
-Este apêndice documenta o ranking exaustivo de explicabilidade global (*eXplainable Artificial Intelligence* — XAI) obtido a partir dos valores de Shapley (*TreeSHAP*) aplicados ao modelo **XGBoost Otimizado** no conjunto de teste *out-of-time* ($N = 9.393$ observações). Apresentam-se a magnitude média absoluta, a participação percentual relativa, o impacto acumulado e o sentido marginal de influência para todas as **32 variáveis contábeis do Sistema PEARLS** utilizadas na modelagem.
+Este apêndice documenta o ranking exaustivo de explicabilidade global (*eXplainable Artificial Intelligence* — XAI) obtido a partir dos valores de Shapley (*TreeSHAP*) aplicados ao modelo **XGBoost Otimizado** no conjunto de teste *out-of-time* ($N = 9.393$ observações). Apresentam-se a magnitude média absoluta, a participação percentual relativa, o impacto acumulado e o sentido marginal de influência para todas as **35 variáveis contábeis do Sistema PEARLS** utilizadas na modelagem.
 
 ---
 
 ### G.1 Metodologia de Cálculo dos Valores de Shapley Globais
 
-A importância global de cada preditor $j$ ($j = 1, \dots, 32$) é formalmente definida pela média da magnitude absoluta dos valores de atribuição local de Shapley ($\phi_j^{(i)}$) calculados sobre todas as $N$ instâncias do conjunto de avaliação independente, conforme a Equação (G.1):
+A importância global de cada preditor $j$ ($j = 1, \dots, 33$ ativos) é formalmente definida pela média da magnitude absoluta dos valores de atribuição local de Shapley ($\phi_j^{(i)}$) calculados sobre todas as $N$ instâncias do conjunto de avaliação independente, conforme a Equação (G.1):
 
 $$\text{SHAP Global}_j = \frac{1}{N} \sum_{i=1}^{N} \left| \phi_j^{(i)} \right| \qquad \text{(G.1)}$$
 
 A importância relativa percentual ($\text{Imp}_j$) e a importância acumulada ($\text{ImpAcum}_j$) são calculadas pela normalização sobre a soma global de todos os atributos:
 
-$$\text{Imp}_j = \left( \frac{\text{SHAP Global}_j}{\sum_{k=1}^{32} \text{SHAP Global}_k} \right) \times 100\% \qquad \text{(G.2)}$$
+$$\text{Imp}_j = \left( \frac{\text{SHAP Global}_j}{\sum_{k=1}^{33} \text{SHAP Global}_k} \right) \times 100\% \qquad \text{(G.2)}$$
 
 > [!NOTE]
 > Enquanto os gráficos de síntese visual (*SHAP Beeswarm Summary Plot*) gerados na rotina padrão de visualização do pipeline adotam amostragem computacional ($N = 500$) para viabilizar renderização gráfica vetorial ágil, os valores reportados na Tabela G.1 refletem o **cálculo exaustivo sobre a totalidade das $9.393$ observações de teste**, garantindo precisão matemática rigorosa.
 
 ---
 
-### G.2 Ranking Exaustivo das 32 Variáveis PEARLS
+### G.2 Ranking Exaustivo das 35 Variáveis PEARLS
 
 A Tabela G.1 apresenta a ordenação decrescente de relevância preditiva, o pilar contábil correspondente e a direção causal observada nos gráficos de dependência e dispersão de Shapley.
 
-#### **Tabela G.1 – Ranking Global de Importância SHAP do Modelo XGBoost (32 Features PEARLS)**
+#### **Tabela G.1 – Ranking Global de Importância SHAP do Modelo XGBoost (35 Features PEARLS)**
 
 | Rank | Código da Feature | Pilar | Nome do Indicador Contábil | SHAP Médio Absoluto ($\mu \lvert\text{SHAP}\rvert$) | Importância Relativa (%) | Importância Acumulada (%) | Sentido Marginal do Impacto no Risco de Insolvência |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :--- |
