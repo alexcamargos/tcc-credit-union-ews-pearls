@@ -42,7 +42,7 @@ $$\text{Custo Total}_{\text{Logística}} = (10 \times 186) + (1 \times 234) = 1.
 
 ---
 
-#### **Tabela D.2 – Matriz de Confusão: XGBoost Otimizado ($\tau = 0{,}5057$)**
+#### **Tabela D.2 - Matriz de Confusão: XGBoost Otimizado ($\tau = 0{,}2962$)**
 
 | Realidade \ Predição | Predito: Saudável ($\hat{Y} = 0$) | Predito: Insolvente ($\hat{Y} = 1$) | Total Real | Taxa Específica |
 | :--- | :---: | :---: | :---: | :---: |
