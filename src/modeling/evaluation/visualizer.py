@@ -1,6 +1,25 @@
 """Visualizações de apoio para avaliação de modelos."""
 
 import matplotlib.pyplot as plt
+
+# Definindo consistência visual e acessibilidade (cores colorblind-friendly) para artigos
+plt.rcParams.update({
+    "font.family": "sans-serif",
+    "font.size": 12,
+    "axes.titlesize": 14,
+    "axes.labelsize": 12,
+    "xtick.labelsize": 10,
+    "ytick.labelsize": 10,
+    "legend.fontsize": 10,
+    "figure.titlesize": 16,
+    "axes.grid": True,
+    "grid.alpha": 0.5,
+    "grid.linestyle": "--",
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "axes.prop_cycle": plt.cycler("color", ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#56B4E9", "#F0E442", "#CC79A7", "#000000"])
+})
+
 import pandas as pd
 import numpy as np
 import math
@@ -69,9 +88,9 @@ def plot_roc_curve(y_true, y_probs, title: str = "ROC Curve", ax=None):
         fig, ax = plt.subplots(figsize=(8, 6))
 
     ax.plot(
-        fpr, tpr, color="darkorange", lw=2, label=f"Curva ROC (área = {roc_auc:.2f})"
+        fpr, tpr, color="#D55E00", lw=2.5, label=f"Curva ROC (área = {roc_auc:.2f})"
     )
-    ax.plot([0, 1], [0, 1], color="navy", lw=2, linestyle="--")
+    ax.plot([0, 1], [0, 1], color="#0072B2", lw=2.5, linestyle="--")
     ax.set_xlim([0.0, 1.0])
     ax.set_ylim([0.0, 1.05])
     ax.set_xlabel("Taxa de falsos positivos")
@@ -99,7 +118,7 @@ def plot_pr_curve(y_true, y_probs, title: str = "Precision-Recall Curve", ax=Non
         fig, ax = plt.subplots(figsize=(8, 6))
 
     ax.plot(
-        recall, precision, color="blue", lw=2, label=f"Curva PR (área = {pr_auc:.2f})"
+        recall, precision, color="#0072B2", lw=2.5, label=f"Curva PR (área = {pr_auc:.2f})"
     )
     ax.set_xlim([0.0, 1.0])
     ax.set_ylim([0.0, 1.05])
@@ -194,7 +213,7 @@ def plot_comparative_confusion_matrix(
         y_true,
         y_pred_optim,
         display_labels=target_names,
-        cmap="Greens",
+        cmap="Oranges",
         values_format="d",
         ax=ax2,
     )
@@ -292,19 +311,19 @@ def plot_threshold_metrics(
         ax_cost.plot(
             thresholds,
             curves["cost"],
-            color="#8B4513",
+            color="#7F7F7F",
             linestyle="-",
             linewidth=2.0,
             alpha=0.85,
             label="Custo (ratio·FN + FP)",
         )
-        ax_cost.set_ylabel("Custo", fontsize=11, color="#8B4513")
-        ax_cost.tick_params(axis="y", labelcolor="#8B4513")
+        ax_cost.set_ylabel("Custo", fontsize=11, color="#7F7F7F")
+        ax_cost.tick_params(axis="y", labelcolor="#7F7F7F")
     elif show_cost_curve:
         ax.plot(
             thresholds,
             curves["cost"],
-            color="#8B4513",
+            color="#7F7F7F",
             linestyle="-",
             linewidth=2.0,
             alpha=0.85,
@@ -469,7 +488,7 @@ def plot_probability_distribution(
         bins=bins,
         alpha=0.6,
         label="Saudável",
-        color="steelblue",
+        color="#0072B2",
         edgecolor="white",
     )
     # Mantém a cor do notebook de linha de base para facilitar comparação visual.
@@ -478,7 +497,7 @@ def plot_probability_distribution(
         bins=bins,
         alpha=0.6,
         label="Insolvente",
-        color="tomato",
+        color="#D55E00",
         edgecolor="white",
     )
 
@@ -570,7 +589,7 @@ def plot_logistic_coefficients(
         show_plot = True
 
     # Vermelho para insolvência (+), Verde para saudável (-)
-    cores = ["red" if c > 0 else "green" for c in df_coefs["Coeficiente (Beta)"]]
+    cores = ["#D55E00" if c > 0 else "#0072B2" for c in df_coefs["Coeficiente (Beta)"]]
 
     ax.barh(df_coefs["Feature"], df_coefs["Coeficiente (Beta)"], color=cores)
     ax.axvline(x=0, color="black", linestyle="--")
@@ -615,13 +634,13 @@ def plot_performance_curves(y_true, y_probs):
 
     # GRÁFICO 1: Curva ROC
     ax1.plot(
-        fpr, tpr, color="darkorange", lw=2.5, label=f"Curva ROC (AUC = {roc_auc:.4f})"
+        fpr, tpr, color="#D55E00", lw=2.5, label=f"Curva ROC (AUC = {roc_auc:.4f})"
     )
     ax1.plot(
         [0, 1],
         [0, 1],
-        color="navy",
-        lw=2,
+        color="#0072B2",
+        lw=2.5,
         linestyle="--",
         label="Aleatório (AUC = 0.5000)",
     )
@@ -636,20 +655,20 @@ def plot_performance_curves(y_true, y_probs):
     )
     ax1.legend(loc="best", fontsize=10)
     ax1.grid(alpha=0.4, linestyle="--")
-    ax1.fill_between(fpr, tpr, alpha=0.1, color="darkorange")
+    ax1.fill_between(fpr, tpr, alpha=0.1, color="#D55E00")
 
     # GRÁFICO 2: Curva Precision-Recall
     ax2.plot(
         recall,
         precision,
-        color="forestgreen",
+        color="#009E73",
         lw=2.5,
         label=f"Curva PR (AUC = {pr_auc:.4f})",
     )
     ax2.axhline(
         y=taxa_positivos,
-        color="navy",
-        lw=2,
+        color="#0072B2",
+        lw=2.5,
         linestyle="--",
         label=f"Aleatório (linha de base = {taxa_positivos:.4f})",
     )
@@ -663,7 +682,7 @@ def plot_performance_curves(y_true, y_probs):
     )
     ax2.legend(loc="best", fontsize=10)
     ax2.grid(alpha=0.4, linestyle="--")
-    ax2.fill_between(recall, precision, alpha=0.1, color="forestgreen")
+    ax2.fill_between(recall, precision, alpha=0.1, color="#009E73")
 
     plt.tight_layout()
     plt.show()
@@ -717,7 +736,7 @@ def plot_gam_partial_dependencies(
 
             ax.axhline(0, c="k", ls="-", alpha=0.3)
 
-            ax.plot(x_axis_values, pdep, color="darkblue", lw=2)
+            ax.plot(x_axis_values, pdep, color="#0072B2", lw=2.5)
             ax.plot(x_axis_values, confi, color="lightgray", ls="--")
 
             ax.set_title(feature_names[feature_index], fontsize=11, fontweight="bold")
@@ -850,7 +869,7 @@ def plot_feature_importances(
         show_plot = True
 
     # Usa a cor especificada no notebook de linha de base.
-    ax.barh(df_importances["Feature"], df_importances["Importância"], color="steelblue")
+    ax.barh(df_importances["Feature"], df_importances["Importância"], color="#0072B2")
     ax.set_xlabel("Importância (Gini)", fontsize=12)
     ax.set_title(title, fontsize=14, fontweight="bold")
 
