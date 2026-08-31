@@ -931,7 +931,7 @@ def plot_shap_marginal_dependence_grid(
     )
 
     fig.suptitle(
-        f"Top {n_features} atributos mais críticos para insolvência: curvas marginais e interações bivariadas",
+        "Principais atributos mais críticos para a insolvência: curvas marginais e interações bivariadas",
         fontsize=18,
         fontweight="bold",
         y=1.01,
