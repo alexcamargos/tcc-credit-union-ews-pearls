@@ -125,3 +125,6 @@ ehthumbs.db
 
 /data/
 notebook/**/outputs/
+scripts/scratch/*.png
+scripts/scratch/*.jpg
+scripts/scratch/*.jpeg
