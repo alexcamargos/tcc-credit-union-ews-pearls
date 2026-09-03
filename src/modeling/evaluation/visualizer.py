@@ -886,6 +886,7 @@ def plot_waterfall_auditoria(
     probabilidade: float,
     shap_values_instancia,
     num_features: int = 15,
+    show_title: bool = True,
 ):
     """Plota waterfall SHAP para auditar uma instituição específica.
 
@@ -895,19 +896,21 @@ def plot_waterfall_auditoria(
         probabilidade: Probabilidade prevista exibida no título.
         shap_values_instancia: Objeto SHAP da observação específica.
         num_features: Número de atributos exibidos no waterfall.
+        show_title: Se True, adiciona o título ao gráfico.
     """
     if not HAS_SHAP:
         raise ImportError("SHAP não está instalado. Instale com `uv pip install shap`.")
 
-    title = f"Auditoria - {nome_instituicao.title().strip()}\n(Score Predito: {probabilidade:.2%})"
-
     # Renderiza sem exibir para permitir ajuste do título antes do `show`.
     shap.plots.waterfall(shap_values_instancia, max_display=num_features, show=False)
 
-    plt.title(title, fontsize=14, fontweight="bold", pad=20)
+    if show_title:
+        title = f"Auditoria - {nome_instituicao.title().strip()}\n(Score Predito: {probabilidade:.2%})"
+        plt.title(title, fontsize=14, fontweight="bold", pad=20)
 
     plt.tight_layout()
     plt.show()
+
 
 
 def plot_shap_marginal_dependence_grid(
@@ -930,12 +933,6 @@ def plot_shap_marginal_dependence_grid(
         nrows=linhas, ncols=colunas, figsize=(10 * colunas, 5.6 * linhas)
     )
 
-    fig.suptitle(
-        "Principais atributos mais críticos para a insolvência: curvas marginais e interações bivariadas",
-        fontsize=18,
-        fontweight="bold",
-        y=1.01,
-    )
 
     if n_features == 1:
         axes = [axes]
