@@ -106,11 +106,11 @@ A estrutura abaixo descreve o estado atual do repositório. Ela prioriza separa�
 │   ├── intermediary/           <- Dados temporários ou parcialmente transformados
 │   └── processed/              <- Bases finais consumidas pela modelagem
 ├── docs/                       <- Documentação operacional e metodológica alinhada ao código
-├── documentation/              <- Artefatos analíticos e relatórios auxiliares
 ├── notebook/                   <- Jupyter notebooks de EDA, processamento e modelagem
 │   ├── 01_eda/                 <- Explorações visuais univariadas / bivariadas / textuais
 │   ├── 02_processing/          <- Trabalhos brutos em colunas e joins em datasets
-│   └── 03_modeling/            <- Rotinas algoritmicas e provas de conceito (PoC)
+│   ├── 03_modeling/            <- Rotinas algoritmicas e provas de conceito (PoC)
+│   └── 04_statistical_validation/ <- Análises e testes de validação estatística
 ├── scripts/                    <- Scripts auxiliares de automação
 ├── src/
 │   ├── processing/             <- Pipeline estrutural que gera datasets base do projeto
