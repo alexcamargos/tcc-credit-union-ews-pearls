@@ -39,13 +39,13 @@
         <header class="page-header">
           <span class="eyebrow">Operação · Astral uv &amp; pytest</span>
           <h1>Referência CLI, reprodutibilidade e troubleshooting</h1>
-          <p class="lead">Todo o fluxo do projeto é reproduzível por três entrypoints oficiais registrados no <code>pyproject.toml</code>. O gerenciamento de ambiente e versões usa Astral <code>uv</code> com trava determinística em <code>uv.lock</code>.</p>
+          <p class="lead">Todo o fluxo do projeto é reproduzível pelos scripts registrados no <code>pyproject.toml</code> (<code>tcc-processing</code>, <code>tcc-pearls</code>, <code>orchestration</code> e seu alias <code>tcc-orchestration</code>). Para passar flags ao pipeline PEARLS, use <code>uv run python main.py</code>. O gerenciamento de ambiente usa Astral <code>uv</code> com trava determinística em <code>uv.lock</code>.</p>
         </header>
 
         <h2 id="setup-uv" class="no-rule">Setup inicial com Astral <code>uv</code> <a class="heading-anchor" href="#setup-uv" aria-label="Link para Setup inicial">#</a></h2>
         <div class="code-block"><div class="code-header"><span>bash · Clonar e sincronizar</span><button class="copy-btn" type="button">Copiar</button></div><pre><code>git clone https://github.com/alexcamargos/tcc-credit-union-ews-pearls.git
 cd tcc-credit-union-ews-pearls
-uv sync</code></pre></div>
+uv sync --extra dev</code></pre></div>
 
         <h2 id="cli-processing">1. Pipeline estrutural (<code>tcc-processing</code>) <a class="heading-anchor" href="#cli-processing" aria-label="Link para Pipeline estrutural">#</a></h2>
         <div class="code-block"><div class="code-header"><span>bash · Pipeline estrutural</span><button class="copy-btn" type="button">Copiar</button></div><pre><code>uv run tcc-processing
@@ -60,7 +60,7 @@ uv run python main.py --pearls-groups protection liquidity</code></pre></div>
 
         <h2 id="cli-orchestration">3. Orquestração de modelagem (<code>orchestration</code>) <a class="heading-anchor" href="#cli-orchestration" aria-label="Link para Orquestração">#</a></h2>
         <div class="code-block"><div class="code-header"><span>bash · Execuções principais</span><button class="copy-btn" type="button">Copiar</button></div><pre><code>uv run orchestration
-uv run orchestration --models logistic xgboost --threshold-metrics f1 cost recall
+uv run orchestration --models logistic xgboost --threshold-metrics f1 cost recall --save-reproducibility-artifacts
 uv run orchestration --models gam --threshold-metrics cost --n-trials 5 --gam-fast-profile
 uv run orchestration --models logistic xgboost --reduction-strategy pca --reduction-grouping global --reduction-components 8 --reduction-max-features 12 --reduction-correlation-threshold 0.90
 uv run orchestration --models gam --reduction-strategy pca --reduction-grouping pearls_groups --reduction-groups P E R --reduction-components P:1,E:2,R:2,default:1 --reduction-max-features P:2,E:3,R:4,default:2 --reduction-correlation-threshold 0.90</code></pre></div>
@@ -77,7 +77,7 @@ uv run orchestration --models gam --reduction-strategy pca --reduction-grouping 
           <details class="accordion-item"><summary>3. Erro de permissão no <code>pytest</code> em <code>%TEMP%</code></summary><div class="accordion-body"><p>Use <code>--basetemp=.pytest-tmp</code> no Windows.</p></div></details>
           <details class="accordion-item"><summary>4. Warnings de <code>.pytest_cache</code> no Windows</summary><div class="accordion-body"><p>Restrição local de escrita em cache; priorize o status dos testes.</p></div></details>
           <details class="accordion-item"><summary>5. <code>STRICT_MODE</code> acusa colunas essenciais ausentes</summary><div class="accordion-body"><p>Regenere a base com <code>uv run tcc-processing</code> e confira <code>src/pearls/config/accounts.py</code>.</p></div></details>
-          <details class="accordion-item"><summary>6. Indicadores aparecem como <code>blocked</code> ou <code>partial</code></summary><div class="accordion-body"><p>Comum para <code>pearls_P1</code>/<code>P2</code>, <code>pearls_A3_proxy</code> e <code>pearls_R2</code> quando contas não vêm abertas no IF.Data.</p></div></details>
+          <details class="accordion-item"><summary>6. Indicadores aparecem como <code>blocked</code> ou <code>partial</code></summary><div class="accordion-body"><p>Comum para <code>pearls_P1</code>/<code>P2</code>, <code>pearls_R2</code>/<code>R3</code> (100% <code>NaN</code> / <code>blocked</code>) e <code>pearls_A3_proxy</code> (<code>partial</code>) quando contas não vêm abertas no IF.Data.</p></div></details>
           <details class="accordion-item"><summary>7. Resultados diferentes com e sem winsorização</summary><div class="accordion-body"><p>Compare com <code>--winsorize</code> e <code>--no-winsorize</code>; quantis são estimados até <code>2020-Q4</code>.</p></div></details>
           <details class="accordion-item"><summary>8. XGBoost tenta usar GPU e falha</summary><div class="accordion-body"><p>Force CPU com <code>$env:TCC_XGB_DEVICE="cpu"</code> no PowerShell.</p></div></details>
           <details class="accordion-item"><summary>9. <code>run_scenario</code> falha por falta de <code>data_base</code></summary><div class="accordion-body"><p>Mantenha <code>data_base</code> em <code>X</code>; o pipeline a descarta após os splits temporais.</p></div></details>
