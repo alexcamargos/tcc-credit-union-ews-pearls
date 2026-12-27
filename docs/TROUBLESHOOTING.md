@@ -90,9 +90,9 @@ Priorize o resultado da suíte. Se necessário, ajuste permissões locais ou ign
 
 ### Exemplos conhecidos
 
-- `pearls_P1` e `pearls_P2` dependem de buckets de inadimplência
-- `pearls_A3_proxy` depende de relações no passivo
-- `pearls_R2` depende de `rendas_aplicacoes_interfinanceiras`
+- `pearls_P1` e `pearls_P2` dependem de buckets de inadimplência (100% `NaN` / `blocked` no IF.Data público atual)
+- `pearls_R2` e `pearls_R3` dependem de `rendas_aplicacoes_interfinanceiras` (100% `NaN` / `blocked` no IF.Data público atual)
+- `pearls_A3_proxy` depende de relações interfinanceiras/interdependências no passivo (`partial` quando ausentes)
 
 ## 7. Resultados diferentes com e sem winsorização
 
@@ -117,11 +117,19 @@ uv run python main.py --no-winsorize
 
 ### Ação
 
-Force CPU:
+Force CPU pela variável de ambiente `TCC_XGB_DEVICE` (valores aceitos para CPU: `cpu`, `0`, `false`, `no`, `off`; para CUDA: `cuda`, `gpu`, `1`, `true`, `yes`, `on`):
+
+PowerShell:
 
 ```powershell
 $env:TCC_XGB_DEVICE="cpu"
-.\.venv\Scripts\python.exe seu_script.py
+uv run orchestration --models xgboost
+```
+
+Bash / Linux:
+
+```bash
+TCC_XGB_DEVICE=cpu uv run orchestration --models xgboost
 ```
 
 ### Observação
@@ -219,9 +227,9 @@ O usuário passa `--reduction-grouping pearls_groups`, mas o efeito esperado nã
 
 ### Causas comuns
 
-- `--reduction-strategy` não foi informado
-- as colunas recebidas pelo pipeline não correspondem à whitelist PEARLS
-- os grupos passados em `--reduction-groups` não existem no dataset carregado
+- `--reduction-strategy` não foi informado (a flag obrigatória é `--reduction-strategy pca`)
+- as colunas recebidas pelo pipeline não correspondem à whitelist PEARLS (colunas fora de `P/E/A/R/L/S` caem no bloco `other`)
+- um grupo válido ficou com `<= 1` coluna após o filtro de correlação e passa sem PCA (já um nome de grupo inválido em `--reduction-groups` gera `ValueError` em `normalize_pearls_groups`)
 
 ### Ação
 
@@ -229,4 +237,32 @@ Verifique uma chamada mínima como:
 
 ```bash
 uv run orchestration --models gam --reduction-strategy pca --reduction-grouping pearls_groups --reduction-groups P E R
+```
+
+## 14. `pytest`, `black` ou `mypy` não encontrados após `uv sync`
+
+### Causa
+
+As ferramentas de desenvolvimento estão sob `[project.optional-dependencies] dev` em `pyproject.toml`.
+
+### Ação
+
+Instale o extra explicitamente:
+
+```bash
+uv sync --extra dev
+```
+
+## 15. `uv run tcc-pearls` ignora flags como `--winsorize` ou `--pearls-groups`
+
+### Causa
+
+Em `main.py`, o bloco `argparse` está dentro de `if __name__ == "__main__":`, enquanto o script `tcc-pearls` chama `main:main` diretamente.
+
+### Ação
+
+Use `uv run python main.py` sempre que precisar passar flags ao pipeline PEARLS:
+
+```bash
+uv run python main.py --no-winsorize --pearls-groups P E A
 ```

@@ -1,82 +1,89 @@
 # Testing
 
-**Classificação:** referência operacional de testes.
+**Classificação:** referência operacional de testes e qualidade.
+
+## Instalação das dependências de desenvolvimento
+
+No `pyproject.toml`, `pytest`, `pytest-cov`, `pytest-mock`, `black`, `mypy` e `line-profiler` estão declarados em `[project.optional-dependencies] dev`. Em ambiente limpo, instale com:
+
+```bash
+uv sync --extra dev
+```
 
 ## Comando recomendado
 
-No ambiente atual de Windows, rode a suíte com base temporária local:
+```bash
+uv run pytest
+```
+
+No Windows, quando houver erro de permissão no diretório temporário padrão do `pytest`, use `--basetemp=.pytest-tmp`:
 
 ```bash
 .\.venv\Scripts\python.exe -m pytest -q --basetemp=.pytest-tmp
 ```
 
-## Por que usar `--basetemp`
+## Escopo da suíte (24 arquivos de teste)
 
-Alguns ambientes apresentam erro de permissão no diretório temporário padrão do `pytest`. O uso de `.pytest-tmp` evita esse problema e já foi validado no repositório.
+### `tests/` (pipeline estrutural e PEARLS — 14 arquivos)
 
-## Escopo da suíte
+- Pipeline estrutural (`src/processing`):
+  - `test_processing_pipeline.py`
+- Camada PEARLS (`src/pearls`):
+  - calculadores por grupo: `test_protection.py`, `test_effective_structure.py`, `test_asset_quality.py`, `test_rates.py`, `test_liquidity.py`, `test_growth.py`
+  - utilitários, grupos e pipeline: `test_loader.py`, `test_processor.py`, `test_pearls_groups.py`, `test_pipeline.py`, `test_audit.py`, `test_winsorize.py`
+  - estatísticas descritivas: `test_descriptive.py`
 
-### `tests/`
+### `tests/modeling/` (camada de modelagem — 10 arquivos)
 
-Cobertura do pipeline PEARLS:
-
-- cálculo por grupo (`P`, `E`, `A`, `R`, `L`, `S`)
-- carregamento
-- auditoria
-- winsorização
-
-### `tests/modeling/`
-
-Cobertura da camada de modelagem:
-
-- loader de dados
-- splits temporais
-- métricas e calibração de threshold
-- wrappers de modelos
-- orquestração de experimentos
-- consolidação de resultados
+- `test_data_loader.py`: loader e colunas preservadas
+- `test_splitter.py`: holdout com embargo e walk-forward purgado
+- `test_feature_reduction.py`: PCA global e por grupos PEARLS
+- `test_modeling_pipeline.py`: montagem do pipeline com e sem redução
+- `test_models.py`: wrappers (`logistic`, `tree`, `random_forest`, `xgboost`, `gam`)
+- `test_metrics_threshold.py`: métricas e calibração de limiar
+- `test_orchestration.py`: Modos A/B/C, fallback de refit e serialização de `ReductionConfig`
+- `test_orchestration_artifacts.py`: geração de JSON v2 e bundles
+- `test_orchestration_cli.py`: parser e roteamento da CLI
+- `test_comparison.py`: consolidação `runs_to_dataframe`
 
 ## Comandos úteis
 
-Rodar tudo:
+Rodar toda a suíte:
 
 ```bash
 .\.venv\Scripts\python.exe -m pytest -q --basetemp=.pytest-tmp
 ```
 
-Rodar só PEARLS:
+Rodar apenas `src/processing`:
 
 ```bash
-.\.venv\Scripts\python.exe -m pytest tests\test_pipeline.py tests\test_processing_pipeline.py -q --basetemp=.pytest-tmp
+.\.venv\Scripts\python.exe -m pytest tests\test_processing_pipeline.py -q --basetemp=.pytest-tmp
 ```
 
-Rodar só modelagem:
+Rodar apenas `src/pearls`:
+
+```bash
+.\.venv\Scripts\python.exe -m pytest tests --ignore=tests\modeling --ignore=tests\test_processing_pipeline.py -q --basetemp=.pytest-tmp
+```
+
+Rodar apenas `src/modeling`:
 
 ```bash
 .\.venv\Scripts\python.exe -m pytest tests\modeling -q --basetemp=.pytest-tmp
 ```
 
-Rodar um arquivo:
+## Ferramentas configuradas em `pyproject.toml`
 
-```bash
-.\.venv\Scripts\python.exe -m pytest tests\modeling\test_orchestration.py -q --basetemp=.pytest-tmp
-```
-
-## O que um teste novo deve cobrir
-
-- comportamento nominal
-- caso com coluna ausente ou input inválido quando aplicável
-- comportamento temporal quando a lógica depender de `data_base`
-- artefato salvo, quando a função gera arquivo ou relatório
+- `pytest` (`minversion = "9.0"`, `addopts = "-ra --strict-markers --strict-config"`, `testpaths = ["tests"]`)
+- `pytest-cov` (`source = ["src"]`, `branch = true`, `show_missing = true`, `skip_covered = true`)
+- `black` (`line-length = 88`, `target-version = ["py312"]`)
+- `mypy` (`python_version = "3.12"`, `warn_return_any = true`, `ignore_missing_imports = true`)
+- `pytest-mock` e `line-profiler`
 
 ## Convenções úteis
 
-- use `tmp_path` para artefatos temporários
-- prefira dados sintéticos pequenos e explícitos
-- para modelagem, preserve `data_base` quando o teste passar por split temporal
-- valide nomes canônicos de features a partir de `src/pearls/groups.py`
-
-## O que não confundir
-
-- Warnings de `.pytest_cache` podem ser de permissão local e não significam regressão lógica.
-- Erros em `%TEMP%` no Windows não significam falha dos módulos; normalmente indicam problema de ambiente de teste.
+- Use `tmp_path` para artefatos temporários.
+- Dados sintéticos e stubs ficam restritos a `tests/`.
+- Para modelagem, preserve `data_base` quando o teste passar por split temporal.
+- Valide nomes canônicos de features a partir de `src/pearls/groups.py`.
+- Warnings de `.pytest_cache` no Windows costumam ser restrição local de permissão e não indicam regressão lógica.
