@@ -28,13 +28,13 @@ DEFAULT_FINANCIAL_VARIABLES: dict[str, str] = {
 DEFAULT_PEARLS_KEY_INDICATORS: dict[str, str] = {
     "pearls_P4_proxy": "P4 (Est. Baixas / Carteira Média)",
     "pearls_E1": "E1 (Crédito Líquido / Ativo Total)",
-    "pearls_E5": "E5 (Depósitos Totais / Ativo Total)",
+    "pearls_E5": "E5 (Depósitos dos Membros / Ativo Total)",
     "pearls_E7_proxy": "E7 (Patrimônio Líquido / Ativo Total)",
     "pearls_A2": "A2 (Ativos Não Rentáveis / Ativo)",
     "pearls_R1": "R1 (Receitas Crédito / Carteira Média)",
     "pearls_R12": "R12 (ROA - Sobras / Ativo Médio)",
     "pearls_R13_proxy": "R13 (ROE - Sobras / PL Médio)",
-    "pearls_L1": "L1 (Liquidez / Depósitos Totais)",
+    "pearls_L1": "L1 (Liquidez / Depósitos dos Membros)",
     "pearls_S11": "S11 (Crescimento do Ativo Total)",
 }
 
