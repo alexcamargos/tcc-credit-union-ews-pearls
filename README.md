@@ -183,6 +183,8 @@ Depois, abra `http://127.0.0.1:8000/` no navegador.
 
 ## Documentação
 
+Índice completo: [docs/README.md](docs/README.md).
+
 Guias operacionais e técnicos do projeto:
 
 - [Getting Started](docs/GETTING_STARTED.md): setup do ambiente e ordem recomendada de execução.
@@ -191,6 +193,8 @@ Guias operacionais e técnicos do projeto:
 - [CLI Reference](docs/CLI_REFERENCE.md): comandos oficiais disponíveis no repositório.
 - [Reprodutibilidade](docs/REPRODUTIBILIDADE.md): roteiro ponta a ponta para reconstruir datasets, features, modelos e artefatos.
 - [Experimentos de Modelos](docs/EXPERIMENTOS_MODELOS.md): uso da API Python para tuning, threshold e resultados.
+- [Model Card](docs/MODEL_CARD.md): identificação, uso pretendido, limitações e desempenho do modelo campeão.
+- [Validação Estatística](docs/VALIDACAO_ESTATISTICA.md): testes de DeLong (AUC-ROC) e McNemar (limiares binarizados).
 - [Testing](docs/TESTING.md): como rodar a suíte localmente.
 - [Troubleshooting](docs/TROUBLESHOOTING.md): problemas comuns de ambiente, schema e execução.
 - [Decisões de Design](docs/DECISOES_DE_DESIGN.md): rationale técnico das principais escolhas do projeto.
