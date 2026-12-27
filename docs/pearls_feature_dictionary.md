@@ -44,6 +44,7 @@ Analisa a composição do ativo e passivo para otimizar a rentabilidade.
 | `pearls_E1` | Empréstimos Líquidos / Ativo | Carteira de Crédito Líquida / Ativo Total | `operacoes_de_credito` (c_16000001), `provisao_operacoes_de_credito` (c_16900008), `ativo_total` |
 | `pearls_E2` | Investimentos Líquidos / Ativo | Aplicações de Liquidez / Ativo Total | `aplicacoes_interfinanceiras_liquidez` (c_12000005), `ativo_total` |
 | `pearls_E3` | Investimentos Financeiros / Ativo | Títulos e Valores Mobiliários / Ativo Total | `tvm_derivativos` (c_13000004), `ativo_total` |
+| `pearls_E4` | Investimentos Não Financeiros / Ativo | Constante `0.0` (sem conta materializada no IF.Data público) | — |
 | `pearls_E5` | Depósitos dos Membros / Ativo | Depósitos (excl. Interf.) / Ativo Total | `depositos` (c_41000007), `depositos_interfinanceiros` (c_41300006), `ativo_total` |
 | `pearls_E6` | Recursos Externos / Ativo | Empréstimos e Repasses / Ativo Total | `obrigacoes_emprestimos_repasses` (c_46000002), `ativo_total` |
 | `pearls_E7_proxy` | Capital dos Sócios (Cotas) / Ativo | Patrimônio Líquido / Ativo Total | `patrimonio_liquido` (c_60000002), `ativo_total` |
@@ -63,12 +64,12 @@ Identifica ativos que não geram rendimentos (improdutivos).
 | :--- | :--- | :--- | :--- |
 | `pearls_A1_proxy` | Índice de Delinquência | Provisão / Carteira Bruta | `provisao_operacoes_de_credito` (c_16900008), `operacoes_de_credito` (c_16000001) |
 | `pearls_A2` | Ativos Não Geradores / Ativo | (Disponibilidades + Permanente + Outros) / Ativo | `disponibilidades` (c_11000006), `permanente_ajustado` (c_20000004), `outros_ativos_realizaveis` (c_19000008) |
-| `pearls_A3_proxy` | Financiamento de Ativos Mortos | (PL + Obrigações s/ Juros) / Ativos Não Geradores | `patrimonio_liquido` (c_60000002), `ativos_nao_geradores` |
+| `pearls_A3_proxy` | Financiamento de Ativos Mortos | (PL + Rel. Interfinanceiras Passivo + Rel. Interdependências Passivo) / Ativos Não Geradores | `patrimonio_liquido` (c_60000002), `relacoes_interfinanceiras_passivo`, `relacoes_interdependencias_passivo`, `ativos_nao_geradores` |
 
 ### Justificativas de Proxy (Grupo A)
 
 - **Limitação IF.Data**: Assim como no Grupo P, a falta de saldo por nível de risco (A-H) impede o cálculo direto da inadimplência técnica.
-- **Racional da Proxy**: O índice de provisionamento (`A1_proxy`) é a melhor representação do risco percebido pela instituição sob as regras do CMN 2.682/99. A proxy `A3` assume que o capital livre de custo é equivalente ao PL total, servindo como medida de adequação para ativos improdutivos.
+- **Racional da Proxy**: O índice de provisionamento (`A1_proxy`) é a melhor representação do risco percebido pela instituição sob as regras do CMN 2.682/99. A proxy `A3_proxy` soma ao PL as relações interfinanceiras e de interdependências no passivo (quando presentes; ausentes permanecem `NaN`) como fontes de custo explícito nulo ou reduzido.
 
 ---
 
@@ -80,11 +81,13 @@ Mede o rendimento de aplicações e os custos de captação e operação.
 | :--- | :--- | :--- | :--- |
 | `pearls_R1` | Retorno sobre Crédito | Rendas de Crédito / Média da Carteira Líquida | `rendas_operacoes_de_credito` (dre_a1), `operacoes_de_credito_liquidas_provisao` |
 | `pearls_R2` | Retorno sobre Aplicações | Rendas Interf. / Média das Aplicações | `rendas_aplicacoes_interfinanceiras` (c_71400000), `aplicacoes_interfinanceiras_liquidez` (c_12000005) |
+| `pearls_R3` | Retorno sobre TVM e Derivativos | (Rendas TVM - Rendas Interf.) / Média de TVM | `rendas_operacoes_tvm` (dre_a3), `rendas_aplicacoes_interfinanceiras` (c_71400000), `tvm_derivativos` (c_13000004) |
 | `pearls_R5` | Custo de Captação | Despesas de Captação / Média de Depósitos | `despesas_captacao` (dre_b1), `depositos_membros` |
 | `pearls_R6` | Custo de Recursos Externos | Despesas de Repasses / Média de Obrigações | `despesas_obrigacoes_emprestimos_repasses` (dre_b2), `obrigacoes_emprestimos_repasses` (c_46000002) |
 | `pearls_R8` | Margem Bruta de Intermediação | (Res. Interm. + \|Provisão DRE\|) / Média do Ativo | `resultado_intermediacao_financeira` (dre_c), `resultado_provisao_creditos_dificil_liquidacao` (dre_b5) |
-| `pearls_R9` | Eficiência Operacional | Despesas (Pessoal + Admin + Trib) / Média do Ativo | `despesas_pessoal` (dre_d3), `despesas_administrativas` (dre_d4), `despesas_tributarias` (dre_d5) |
+| `pearls_R9` | Eficiência Operacional | \|Pessoal + Admin + Trib\| / Média do Ativo | `despesas_pessoal` (dre_d3), `despesas_administrativas` (dre_d4), `despesas_tributarias` (dre_d5) |
 | `pearls_R10` | Custo de Provisionamento | \|Provisão DRE\| / Média do Ativo | `resultado_provisao_creditos_dificil_liquidacao` (dre_b5), `ativo_total` |
+| `pearls_R11` | Resultado Não Operacional / Ativo | Resultado Não Operacional / Média do Ativo | `resultado_nao_operacional` (dre_f), `ativo_total` |
 | `pearls_R12` | ROA (Retorno sobre Ativos) | Lucro Líquido / Média do Ativo Total | `lucro_liquido` (dre_j), `ativo_total` |
 | `pearls_R13_proxy` | ROE (Retorno sobre Patrimônio) | Lucro Líquido / Média do PL Total | `lucro_liquido` (dre_j), `patrimonio_liquido` (c_60000002) |
 
@@ -121,7 +124,9 @@ Analisa a variação percentual dos principais itens do balanço entre o períod
 | `pearls_S1` | Crescimento de Empréstimos | `operacoes_de_credito_liquidas_provisao` |
 | `pearls_S2` | Crescimento de Investimentos Líquidos | `aplicacoes_interfinanceiras_liquidez` (c_12000005) |
 | `pearls_S3` | Crescimento de TVM | `tvm_derivativos` (c_13000004) |
+| `pearls_S4` | Crescimento de Invest. Não Financeiros | Constante `0.0` (sem conta no IF.Data público) |
 | `pearls_S5` | Crescimento de Depósitos | `depositos_membros` |
+| `pearls_S6` | Crescimento de Empréstimos e Repasses | `obrigacoes_emprestimos_repasses` (c_46000002) |
 | `pearls_S7_proxy` | Crescimento das Quotas (PL) | `patrimonio_liquido` (c_60000002) |
 | `pearls_S11` | Crescimento do Ativo Total | `ativo_total` |
 
@@ -136,4 +141,4 @@ Analisa a variação percentual dos principais itens do balanço entre o períod
 
 1. **Escala**: Todos os indicadores são calculados em escala decimal (ex: 0.05 representa 5%).
 2. **Médias**: Itens de fluxo (DRE) são divididos pela média simples do estoque (Ativo/Passivo) entre os períodos T e T-1 para neutralizar sazonalidade.
-3. **Proxies**: Algumas variáveis utilizam o prefixo `_proxy` quando os dados detalhados do COSIF (subcontas) não estão disponíveis nos relatórios públicos do BCB (IF.data).
+3. **Proxies**: Algumas variáveis utilizam o sufixo `_proxy` quando os dados detalhados do COSIF (subcontas) não estão disponíveis nos relatórios públicos do BCB (IF.data).

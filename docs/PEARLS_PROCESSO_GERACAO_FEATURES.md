@@ -9,7 +9,7 @@
 
 ## 1. Contexto e referencial teórico
 
-O sistema **PEARLS** (*Performance, Empowerment, Asset quality, Rates of return, Liquidity, Signs of growth*) é um conjunto de indicadores financeiros padronizado para cooperativas de crédito, consolidado internacionalmente pela WOCCU. No Brasil, os saldos e fluxos utilizados derivam do **plano contábil COSIF** e das demonstrações padronizadas divulgadas no **IF.Data**.
+O sistema **PEARLS** (*Protection, Effective financial structure, Asset quality, Rates of return and costs, Liquidity, Signs of growth*) é um conjunto de indicadores financeiros padronizado para cooperativas de crédito, consolidado internacionalmente pela WOCCU. No Brasil, os saldos e fluxos utilizados derivam do **plano contábil COSIF** e das demonstrações padronizadas divulgadas no **IF.Data**.
 
 **Escopo empírico deste projeto:** cooperativas de crédito singulares com **TCB = B3S** (consolidado bancário singular), conforme filtro aplicado na extração para o arquivo base (ex.: `dataset_modelagem.parquet`).
 
@@ -101,7 +101,7 @@ Abaixo, **nome da feature** (coluna no `dataset_pearls.parquet`), lógica resumi
 | Feature | Descrição resumida |
 |---------|-------------------|
 | `pearls_P1` | `provisao_operacoes_de_credito` (magnitude) / `c_inadimplente_gt12m` — requer coluna de inadimplência; sem ela, **NaN**. |
-| `pearls_P2` | `(|\text{provisão}| - \text{inadimplente >12m}) / \text{inadimplente 1–12m}` — depende de colunas de *buckets*; sem elas, **NaN**. |
+| `pearls_P2` | `(|provisao_operacoes_de_credito| - c_inadimplente_gt12m) / c_inadimplente_1a12m` — depende de colunas de *buckets*; sem elas, **NaN**. |
 | `pearls_P4_proxy` | Variação de provisão (magnitude em *t* e *t−1*) / média da carteira bruta — proxy de estresse de perdas, **não** charge-off contábil. |
 | `pearls_P6_proxy` | Fórmula de solvência simplificada com ativo ajustado por provisões, passivo exigível e depósitos de membros; ver código para numerador/denominador exatos. |
 
@@ -139,7 +139,7 @@ Indicadores usam **média de dois períodos** \((x_t + x_{t-1})/2\) para estoque
 | `pearls_R6` | `|despesas_obrigacoes_emprestimos_repasses| / média(obrigacoes_emprestimos_repasses)` — usa magnitude positiva do numerador para neutralizar a convenção contábil de despesa negativa. |
 | `pearls_R8` | `(resultado_intermediacao_financeira + |resultado_provisao_creditos_dificil_liquidacao|) / média(ativo_total)` |
 | `pearls_R9` | `|despesas_pessoal + despesas_administrativas + despesas_tributarias| / média(ativo total)` — usa a magnitude positiva do custo operacional agregado para neutralizar a convenção contábil de despesa negativa. |
-| `pearls_R10` | `\|resultado_provisao_creditos_dificil_liquidacao\| / média(ativo_total)` |
+| `pearls_R10` | `|resultado_provisao_creditos_dificil_liquidacao| / média(ativo_total)` |
 | `pearls_R11` | `resultado_nao_operacional / média(ativo_total)` |
 | `pearls_R12` | `lucro_liquido / média(ativo_total)` (ROA) |
 | `pearls_R13_proxy` | `lucro_liquido / média(patrimonio_liquido)` (proxy de retorno sobre capital, tipo ROE) |
@@ -161,11 +161,13 @@ Taxa \((x_t / x_{t-1}) - 1\) com colunas `_lag1`; `pearls_S4` = **0** (premissa)
 | `pearls_S1` | `operacoes_de_credito_liquidas_provisao` |
 | `pearls_S2` | `aplicacoes_interfinanceiras_liquidez` |
 | `pearls_S3` | `tvm_derivativos` |
+| `pearls_S4` | Constante **0** (premissa para investimentos não financeiros) |
 | `pearls_S5` | `depositos_membros` |
 | `pearls_S6` | `obrigacoes_emprestimos_repasses` |
 | `pearls_S7_proxy` | `patrimonio_liquido` |
-| `pearls_S8_proxy` | Alias histórico de S7; **não é materializado** no dataset final por redundância perfeita. |
 | `pearls_S11` | `ativo_total` |
+
+Nota: `pearls_S8_proxy` é apenas alias histórico de `S7_proxy` e **não é materializado** no dataset final por redundância perfeita.
 
 ---
 
