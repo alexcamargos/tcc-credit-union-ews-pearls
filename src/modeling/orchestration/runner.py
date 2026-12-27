@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import pickle
+from dataclasses import asdict
 from datetime import datetime, timezone
 from typing import Any
 
@@ -334,7 +335,7 @@ def run_scenario(
         "random_state": config.random_state,
         "gam_fast_profile": config.gam_fast_profile,
         "reduction_config": (
-            config.reduction_config.model_dump()
+            asdict(config.reduction_config)
             if config.reduction_config is not None
             else None
         ),
