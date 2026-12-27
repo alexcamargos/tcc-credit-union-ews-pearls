@@ -78,8 +78,8 @@
         </div>
 
         <div class="callout callout--info callout--wide">
-          <div class="callout-title">Nota sobre a contagem 36 vs. 35 no ranking SHAP</div>
-          <p><code>src/pearls/groups.py</code> define <strong>36</strong> colunas canônicas (incluindo <code>pearls_R11</code>). Já a Tabela G.1 do Apêndice G lista <strong>35</strong> features (33 ativas mais <code>pearls_E4</code> e <code>pearls_S4</code> invariantes em <code>0,00%</code>), sem reportar valor para <code>pearls_R11</code>. O explorador mantém <code>pearls_R11</code> e exibe <code>—</code> na coluna SHAP.</p>
+          <div class="callout-title">Nota sobre a contagem 36 canônicos vs. 32 no modelo XGBoost</div>
+          <p><code>src/pearls/groups.py</code> define <strong>36</strong> colunas canônicas. Quatro delas (<code>pearls_P1</code>, <code>pearls_P2</code>, <code>pearls_R2</code> e <code>pearls_R3</code>) são 100% <code>NaN</code> (<code>blocked</code> em <code>pearls_indicator_status.parquet</code>) e são descartadas pelo <code>CleanFeaturesTransformer</code> antes do ajuste. O modelo congelado e o Apêndice G avaliam as <strong>32</strong> features resultantes (30 ativas, incluindo <code>pearls_R11</code>, mais <code>pearls_E4</code> e <code>pearls_S4</code> invariantes em <code>0,00%</code>). O explorador exibe <code>—</code> na coluna SHAP para as 4 colunas descartadas.</p>
         </div>
 
         <h2 id="winsorizacao">Winsorização anti-leakage e auditoria <a class="heading-anchor" href="#winsorizacao" aria-label="Link para Winsorização">#</a></h2>
