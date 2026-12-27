@@ -21,10 +21,10 @@ Arquivos esperados pelo pipeline estrutural:
 
 ## Setup do ambiente
 
-Sincronize o ambiente virtual do projeto:
+Sincronize o ambiente virtual do projeto (use `--extra dev` para incluir `pytest`, `black` e `mypy`):
 
 ```bash
-uv sync
+uv sync --extra dev
 ```
 
 Se preferir usar o Python já instalado no `.venv`, os exemplos abaixo assumem:
@@ -47,6 +47,8 @@ Saídas geradas:
 - `data/processed/dataset_financial_features.parquet`
 
 ### 2. Gerar indicadores PEARLS
+
+A winsorização temporal (`1%`–`99%` com quantis estimados até `CUTOFF_TRAIN = 2020-Q4`) vem ativada por padrão (`WINSORIZE_ENABLED=True`).
 
 ```bash
 uv run python main.py
@@ -81,14 +83,28 @@ uv run orchestration --models gam --gam-fast-profile
 ### 4. Validar o estado do projeto
 
 ```bash
+uv run pytest
+```
+
+No Windows, se houver restrição de escrita em `%TEMP%`, use:
+
+```bash
 .\.venv\Scripts\python.exe -m pytest -q --basetemp=.pytest-tmp
 ```
 
-O parâmetro `--basetemp=.pytest-tmp` evita problemas de permissão no diretório temporário padrão do Windows.
+### 5. Visualizar o portal HTML localmente (opcional)
+
+```bash
+uv run python -m http.server 8000 --directory site
+```
 
 ## Próximos passos
 
 - Para entender a arquitetura: [ARQUITETURA.md](ARQUITETURA.md)
+- Para consultar flags CLI: [CLI_REFERENCE.md](CLI_REFERENCE.md)
 - Para entender os datasets gerados: [DATA_CONTRACTS.md](DATA_CONTRACTS.md)
 - Para reproduzir o experimento ponta a ponta: [REPRODUTIBILIDADE.md](REPRODUTIBILIDADE.md)
 - Para rodar modelagem via API: [EXPERIMENTOS_MODELOS.md](EXPERIMENTOS_MODELOS.md)
+- Para detalhes da suíte de testes: [TESTING.md](TESTING.md)
+- Para problemas comuns: [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
+- Para os apêndices do TCC: [apendice/README.md](apendice/README.md)
