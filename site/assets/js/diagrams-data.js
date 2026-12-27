@@ -269,7 +269,7 @@ window.EWS_DIAGRAMS = {
           }
         ],
         "detail": "`build_pipeline` encadeia `CleanFeaturesTransformer`, `SimpleImputer` (mediana), `StandardScaler`, redução opcional e o estimador. `run_scenario` otimiza hiperparâmetros via Optuna TPE (50 trials, semente 42) com aprendizado sensível ao custo (`scale_pos_weight`) sem SMOTE.",
-        "explanation": "O registro oficial suporta logistic, tree, random_forest, xgboost e gam (opt-in). O modelo campeão XGBoost converge para árvores rasas e conservadoras (max_depth=3, learning_rate=0,0467, n_estimators=164, scale_pos_weight=3,93), capturando interações não lineares entre pilares PEARLS sem overfitting e superando a Regressão Logística em todos os 3 folds de CV (AUC média 0,827 +/- 0,011 vs 0,760 +/- 0,013)."
+        "explanation": "O registro oficial suporta logistic, tree, random_forest, xgboost e gam (opt-in). O modelo campeão XGBoost converge para árvores rasas e conservadoras (max_depth=3, learning_rate=0,0994, n_estimators=108, scale_pos_weight=4,11), capturando interações não lineares entre pilares PEARLS sem overfitting e superando a Regressão Logística em todos os 3 folds de CV (AUC média 0,827 +/- 0,011 vs 0,760 +/- 0,013)."
       },
       {
         "id": "threshold_eval",
@@ -318,7 +318,7 @@ window.EWS_DIAGRAMS = {
             "label": "Ranking SHAP Global"
           }
         ],
-        "detail": "TreeSHAP exaustivo nas 9.393 observações de teste mostra predominância de Retorno e Custos (R: 41,12%), Estrutura (E: 21,51%) e Crescimento (S: 16,85%), liderados por `pearls_R12` (13,10%) e `pearls_R9` (12,20%), enquanto Liquidez (L: 6,22%) tem baixo peso isolado.",
+        "detail": "TreeSHAP exaustivo nas 9.393 observações de teste mostra predominância de Retorno e Custos (R: 41,12%), Estrutura (E: 21,51%) e Crescimento (S: 16,85%), liderados por `pearls_R12` (12,79%) e `pearls_R9` (12,28%), enquanto Liquidez (L: 6,22%) tem baixo peso isolado.",
         "explanation": "O comportamento econômico aprendido confirma que a insolvência decorre da erosão contínua de sobras (ROA negativo em R12) e dreno de despesas administrativas (R9), agravados por descapitalização (E7_proxy, S7_proxy) e custo de captação (R5, R6). Liquidez (L) pesa pouco pois Centrais e Confederações atuam como colchão sistêmico. Em auditoria local (ex.: Comlurb, risco 84,93%), o waterfall isola os gatilhos exatos de cada singular."
       },
       {
@@ -521,9 +521,9 @@ window.EWS_DIAGRAMS = {
             "teste_2022Q1_2024Q4": 9393,
             "xgb_best_params": {
               "max_depth": 3,
-              "learning_rate": 0.0467,
-              "n_estimators": 164,
-              "scale_pos_weight": 3.93
+              "learning_rate": 0.0994,
+              "n_estimators": 108,
+              "scale_pos_weight": 4.11
             }
           }
         }
@@ -617,9 +617,9 @@ window.EWS_DIAGRAMS = {
               "L_Liquidez": 6.22
             },
             "top5_features": [
-              "pearls_R12 (ROA): 13,10% — negativo",
-              "pearls_R9 (Desp. Adm): 12,20% — positivo",
-              "pearls_E3 (TVM/Ativo): 7,60% — não linear",
+              "pearls_R12 (ROA): 12,79% — negativo",
+              "pearls_R9 (Desp. Adm): 12,28% — positivo",
+              "pearls_E3 (TVM/Ativo): 7,84% — não linear",
               "pearls_R5 (Custo Captação): 5,60% — positivo",
               "pearls_E7_proxy (PL/Ativo): 5,50% — negativo"
             ]
@@ -675,7 +675,7 @@ window.EWS_DIAGRAMS = {
         "dot": "cyan",
         "title": "Comportamento e Desempenho do Modelo",
         "items": [
-          "XGBoost (max_depth=3, lr=0,0467, 164 árvores, spw=3,93) vence a Logística em 8/10 métricas",
+          "XGBoost (max_depth=3, lr=0,0994, 108 árvores, spw=4,11) vence a Logística em 8/10 métricas",
           "Holdout 2022-2024: AUC 0,837 vs 0,769 | PR-AUC 0,205 vs 0,143 | Recall 41,2% vs 27,1%",
           "Custo regulatório (10:1) cai 14,5% (1.791 vs 2.094) sem overfitting (CV AUC 0,827 +/- 0,011)"
         ]
@@ -2134,7 +2134,7 @@ window.EWS_DIAGRAMS = {
         "id": "pearls_E3",
         "parent": "pilar_E",
         "label": "pearls_E3",
-        "sublabel": "TVM / Ativo | Top 3 | 7,60%",
+        "sublabel": "TVM / Ativo | Top 3 | 7,84%",
         "emphasis": true,
         "sources": [
           {
@@ -2148,7 +2148,7 @@ window.EWS_DIAGRAMS = {
             "end_line": 32
           }
         ],
-        "detail": "3º maior driver SHAP (7,60%): alocação em títulos e valores mobiliários com forte interação com margem bruta."
+        "detail": "3º maior driver SHAP (7,84%): alocação em títulos e valores mobiliários com forte interação com margem bruta."
       },
       {
         "id": "pearls_E4",
@@ -2391,7 +2391,7 @@ window.EWS_DIAGRAMS = {
         "id": "pearls_R9",
         "parent": "pilar_R",
         "label": "pearls_R9",
-        "sublabel": "Desp. Adm/Pess. | Top 2 | W | 12,20%",
+        "sublabel": "Desp. Adm/Pess. | Top 2 | W | 12,28%",
         "emphasis": true,
         "sources": [
           {
@@ -2405,7 +2405,7 @@ window.EWS_DIAGRAMS = {
             "end_line": 31
           }
         ],
-        "detail": "2º maior driver SHAP (12,20%): despesas de pessoal, administrativas e tributárias sobre ativo médio (winsorizado)."
+        "detail": "2º maior driver SHAP (12,28%): despesas de pessoal, administrativas e tributárias sobre ativo médio (winsorizado)."
       },
       {
         "id": "pearls_R10",
@@ -2439,7 +2439,7 @@ window.EWS_DIAGRAMS = {
         "id": "pearls_R12",
         "parent": "pilar_R",
         "label": "pearls_R12",
-        "sublabel": "ROA Líquido | Top 1 | W | 13,10%",
+        "sublabel": "ROA Líquido | Top 1 | W | 12,79%",
         "emphasis": true,
         "sources": [
           {
@@ -2453,7 +2453,7 @@ window.EWS_DIAGRAMS = {
             "end_line": 30
           }
         ],
-        "detail": "1º maior driver SHAP (13,10%): lucro líquido sobre ativo médio (winsorizado); ROA negativo dispara risco de insolvência."
+        "detail": "1º maior driver SHAP (12,79%): lucro líquido sobre ativo médio (winsorizado); ROA negativo dispara risco de insolvência."
       },
       {
         "id": "pearls_R13_proxy",
@@ -2672,7 +2672,7 @@ window.EWS_DIAGRAMS = {
         "title": "Hierarquia de Poder Preditivo (TreeSHAP)",
         "items": [
           "R (41,12%) + E (21,51%) + S (16,85%) respondem por 79,48% da decisão do XGBoost",
-          "pearls_R12 (13,10%) e pearls_R9 (12,20%) somam sozinhas 25,30% da importância total",
+          "pearls_R12 (12,79%) e pearls_R9 (12,28%) somam sozinhas 25,07% da importância total",
           "Liquidez (L: 6,22%) pesa pouco isoladamente pelo papel centralizador das Centrais"
         ]
       },
@@ -2844,7 +2844,7 @@ window.EWS_DIAGRAMS = {
           }
         ],
         "detail": "`TPESampler` otimiza `n_estimators` [50, 200], `max_depth` [3, 8], `learning_rate` [0,01; 0,20] e `scale_pos_weight` [1,0; 15,0], maximizando a métrica de limiar (negativo de `cost` 10:1) em `X_val`.",
-        "explanation": "Substitui SMOTE por aprendizado sensível ao custo via scale_pos_weight na função de perda binária. A busca Bayesiana convergiu para árvores rasas e taxa de aprendizado conservadora (max_depth=3, learning_rate=0,0467, n_estimators=164, scale_pos_weight=3,93), evitando overfitting."
+        "explanation": "Substitui SMOTE por aprendizado sensível ao custo via scale_pos_weight na função de perda binária. A busca Bayesiana convergiu para árvores rasas e taxa de aprendizado conservadora (max_depth=3, learning_rate=0,0994, n_estimators=108, scale_pos_weight=4,11), evitando overfitting."
       },
       {
         "id": "xgb_ensemble",
@@ -2852,8 +2852,8 @@ window.EWS_DIAGRAMS = {
         "type": "backend",
         "icon": "ai",
         "label": "XGBoost & Refit",
-        "sublabel": "164 árv. | prof. 3",
-        "tag": "spw 3,93",
+        "sublabel": "108 árv. | prof. 3",
+        "tag": "spw 4,11",
         "sources": [
           {
             "path": "src/modeling/models/xgboost_wrapper.py",
@@ -2874,7 +2874,7 @@ window.EWS_DIAGRAMS = {
             "label": "Duplo refit"
           }
         ],
-        "detail": "`GPUXGBoostClassifier` (hist, CUDA/CPU) treina 164 árvores rasas (prof. 3, L2) e `_fit_best_stable_models` executa duplo refit limpo: `model_for_threshold` em `X_fit` (pontua `X_val`) e `model_final` em `X_train` (pontua `X_test`).",
+        "detail": "`GPUXGBoostClassifier` (hist, CUDA/CPU) treina 108 árvores rasas (prof. 3, L2) e `_fit_best_stable_models` executa duplo refit limpo: `model_for_threshold` em `X_fit` (pontua `X_val`) e `model_final` em `X_train` (pontua `X_test`).",
         "explanation": "Cada árvore sequencial corrige os resíduos de log-odds das anteriores: L(t) = Σ l(y, ŷ) + γT + (λ/2)||ω||². A profundidade 3 captura interações bivariadas e trivariadas entre pilares PEARLS sem memorizar ruído. O duplo refit garante limiar estritamente out-of-sample (X_val) enquanto model_final aproveita 100% do treino até 2020-Q4."
       },
       {
@@ -2955,7 +2955,7 @@ window.EWS_DIAGRAMS = {
             "label": "Faixas EWS"
           }
         ],
-        "detail": "Decompõe o log-odds (base -1,647 + soma dos valores de Shapley) destacando Pilar R (41,12%: `pearls_R12` 13,10%, `pearls_R9` 12,20%), E (21,51%) e S (16,85%), e classifica o risco em 4 faixas EWS.",
+        "detail": "Decompõe o log-odds (base -1,647 + soma dos valores de Shapley) destacando Pilar R (41,12%: `pearls_R12` 12,79%, `pearls_R9` 12,28%), E (21,51%) e S (16,85%), e classifica o risco em 4 faixas EWS.",
         "explanation": "Explica cada alerta individualmente: no caso auditado (Comlurb, risco 84,93%), o score sai do valor-base -1,647 até +1,729 impulsionado por ROA negativo (R12=-0,228), contração de crédito (S1=-2,756) e queda de PL (S7_proxy=-0,518). A probabilidade final aciona Regular (<0,20), Amarelo (0,20-0,40), Laranja (0,40-0,70) ou Vermelho (>=0,70)."
       },
       {
@@ -3260,8 +3260,8 @@ window.EWS_DIAGRAMS = {
         "dot": "cyan",
         "title": "Hiperparâmetros Campeões (XGBoost)",
         "items": [
-          "max_depth = 3 e learning_rate = 0,0467: árvores rasas e aprendizado gradual contra overfitting",
-          "n_estimators = 164 e scale_pos_weight = 3,93: corrige desbalanceamento sem SMOTE",
+          "max_depth = 3 e learning_rate = 0,0994: árvores rasas e aprendizado gradual contra overfitting",
+          "n_estimators = 108 e scale_pos_weight = 4,11: corrige desbalanceamento sem SMOTE",
           "CV Walk-Forward (2019-2021): AUC 0,827 +/- 0,011 vs Holdout 2022-2024: AUC 0,837"
         ]
       },
@@ -3351,7 +3351,7 @@ window.EWS_DIAGRAMS = {
           }
         ],
         "detail": "Monitoramento preventivo: capta primeiras quedas em `pearls_R12` e alta em `pearls_R9`; inclui o ponto oficial calibrado (τ = 0,2962).",
-        "explanation": "No corte τ = 0,20 o modelo captura 80,78% de todas as insolvências futuras (206 de 255 no triênio). Ações: inclusão em lista de observação trimestral, aviso preventivo à Cooperativa Central e questionário de governança."
+        "explanation": "No corte τ = 0,20 o modelo captura 54,90% das insolvências futuras (140 de 255 no triênio, pico de F2 = 0,392 e custo 1.777). Inclui também o ponto oficial τ = 0,2962 (Modo B, custo 1.791). Ações: inclusão em lista de observação trimestral, aviso preventivo à Cooperativa Central e questionário de governança."
       },
       {
         "id": "alerta_laranja",
