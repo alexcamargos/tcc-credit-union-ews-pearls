@@ -72,25 +72,25 @@ uv run orchestration --models all gam
 Redução global:
 
 ```bash
-uv run orchestration ^
-  --models logistic xgboost ^
-  --reduction-strategy pca ^
-  --reduction-grouping global ^
-  --reduction-components 8 ^
-  --reduction-max-features 12 ^
+uv run orchestration \
+  --models logistic xgboost \
+  --reduction-strategy pca \
+  --reduction-grouping global \
+  --reduction-components 8 \
+  --reduction-max-features 12 \
   --reduction-correlation-threshold 0.90
 ```
 
 Redução por grupos PEARLS:
 
 ```bash
-uv run orchestration ^
-  --models gam ^
-  --reduction-strategy pca ^
-  --reduction-grouping pearls_groups ^
-  --reduction-groups P E R ^
-  --reduction-components P:1,E:2,R:2,default:1 ^
-  --reduction-max-features P:2,E:3,R:4,default:2 ^
+uv run orchestration \
+  --models gam \
+  --reduction-strategy pca \
+  --reduction-grouping pearls_groups \
+  --reduction-groups P E R \
+  --reduction-components P:1,E:2,R:2,default:1 \
+  --reduction-max-features P:2,E:3,R:4,default:2 \
   --reduction-correlation-threshold 0.90
 ```
 
@@ -150,9 +150,11 @@ config = OrchestrationConfig(
 )
 
 result = run_scenario(config, X, y)
-print(result["scenario_id"])
+print(result["scenario_id"])  # ex.: "baseline_logistic_mcc"
 print(result["test_metrics"])
 ```
+
+*Observação sobre defaults e sufixos:* na **CLI**, `--threshold-metrics` usa `["f1"]` por padrão; na **API Python** (`OrchestrationConfig`), `threshold_metric` usa **`"mcc"`** por padrão (`n_trials=50`, `random_state=42`, `n_val_quarters=2`, `val_gap_quarters=4`, `threshold_beta=2.0`, `cost_ratio=10.0`, `cv_scoring="f1"`, `score_aggregation="mean"`, `save_study_pickle=False`, `save_reproducibility_artifacts=False`). O campo `result["scenario_id"]` recebe automaticamente o sufixo `_{threshold_metric}` (e `_c` no Modo C). Além disso, `gam_fast_profile=True` na API Python apenas estreita o espaço de hiperparâmetros do `GAM`; a injeção automática de `DEFAULT_GAM_FAST_REDUCTION` ocorre somente via CLI (`src/modeling/orchestration/cli.py`).
 
 Exemplo com redução por grupos PEARLS:
 
@@ -259,26 +261,25 @@ Valores válidos em `cv_scoring`:
 
 Quando `output_dir` é informado, o orquestrador salva:
 
-- `result_{threshold_metric}.json`
+- `result_{threshold_metric}.json` (`RESULT_SCHEMA_VERSION = "2"`)
 - opcionalmente `study.pkl` se `save_study_pickle=True`
+- opcionalmente o bundle em `reproducibility/{threshold_metric}/` se `save_reproducibility_artifacts=True` (`models/model_final.pkl`, `models/model_for_threshold.pkl`, `data/{X,y}_{train,fit,val,test}.parquet`, `predictions/{validation,test}_predictions.parquet` e `manifest.json` com hashes SHA-256)
 
-Campos importantes do JSON:
+Os resultados oficiais congelados usados nos Apêndices D–G encontram-se em `notebook/03_modeling/03.3_pipeline/outputs/` (e os testes estatísticos de DeLong e McNemar em `notebook/04_statistical_validation/`).
 
-- `scenario_id`
-- `orchestration_mode`
-- `fast_mode`
-- `best_params`
-- `selected_trial_number`
-- `selected_trial_value`
-- `threshold`
-- `validation_score_at_calibration`
-- `test_metrics`
-- `reduction_config`
+Campos do `result_{threshold_metric}.json`:
+
+- `result_schema_version`, `generated_at_utc`
+- `scenario_id`, `model_name`, `orchestration_mode`, `fast_mode`, `use_full_train_in_optuna`
+- `best_params`, `study_best_value`, `selected_trial_number`, `selected_trial_value`, `study_best_value_note`
+- `threshold_metric`, `threshold`, `validation_score_at_calibration`, `test_metrics`
+- `n_trials`, `random_state`, `gam_fast_profile`, `reduction_config`
 - `splits` (`n_train`, `n_test`, `n_fit`, `n_val`)
+- `reproducibility_artifacts`
 
 ## Comparação de resultados
 
-O pacote expõe `runs_to_dataframe` para consolidar diretórios de resultados em tabela.
+O pacote expõe `runs_to_dataframe` (e a CLI `uv run python -m src.modeling.orchestration.comparison <pasta> [--csv <caminho>]`, ou `--comparison-csv` direto em `uv run orchestration`) para consolidar diretórios de resultados em tabela.
 
 Exemplo:
 
