@@ -394,3 +394,42 @@ def test_resolve_param_space_fn_uses_fast_profile_for_gam(monkeypatch):
     monkeypatch.setattr("src.modeling.models.gam.get_fast_param_space", sentinel)
 
     assert _resolve_param_space_fn(reg, cfg) is sentinel
+
+
+def test_run_scenario_serializes_reduction_config_dataclass(tmp_path):
+    """Garante que `run_scenario` serializa `ReductionConfig` (dataclass) em JSON."""
+    from src.modeling.features.reduction import ReductionConfig
+    from src.modeling.orchestration.artifacts import orchestration_result_filename
+
+    X, y = _synthetic_pearls_like_frame(n_train=80, n_test=40)
+    reduction_cfg = ReductionConfig(
+        enabled=True,
+        strategy="pca",
+        grouping="pearls_groups",
+        n_components={"P": 1, "E": 1, "default": 1},
+        max_features_to_keep={"P": 2, "E": 2, "default": 2},
+        correlation_threshold=0.90,
+    )
+    cfg = OrchestrationConfig(
+        scenario_id="test_reduction_serial",
+        model_name="logistic",
+        n_trials=1,
+        fast_mode=False,
+        threshold_metric="f1",
+        reduction_config=reduction_cfg,
+        output_dir=tmp_path,
+    )
+
+    out = run_scenario(cfg, X, y)
+
+    assert isinstance(out["reduction_config"], dict)
+    assert out["reduction_config"]["enabled"] is True
+    assert out["reduction_config"]["strategy"] == "pca"
+    assert out["reduction_config"]["grouping"] == "pearls_groups"
+    assert out["reduction_config"]["correlation_threshold"] == pytest.approx(0.90)
+    assert out["reduction_config"]["n_components"] == {"P": 1, "E": 1, "default": 1}
+
+    result_path = tmp_path / orchestration_result_filename("f1")
+    assert result_path.is_file()
+    saved = json.loads(result_path.read_text(encoding="utf-8"))
+    assert saved["reduction_config"] == out["reduction_config"]
