@@ -21,6 +21,7 @@ Orientador: [Ricardo Theodoro](https://www.linkedin.com/in/rtheodoro/)
   - [Resultados Esperados](#resultados-esperados)
   - [Relevância para a Comunidade de Ciência de Dados](#relevância-para-a-comunidade-de-ciência-de-dados)
   - [Estrutura do Projeto](#estrutura-do-projeto)
+  - [Documentação Online (GitHub Pages)](#documentação-online-github-pages)
   - [Documentação](#documentação)
   - [Autor](#autor)
   - [Licença](#licença)
@@ -101,6 +102,7 @@ A estrutura abaixo descreve o estado atual do repositório. Ela prioriza separa�
 ```text
 .
 ├── .venv/                      <- Ambiente virtual Python (gerido pelo uv)
+├── .github/workflows/          <- Automação CI/CD (publicação do GitHub Pages)
 ├── data/                       <- Estágios dos dados do projeto (não versionados)
 │   ├── raw/                    <- Dados extraídos originais, purificados e imutáveis
 │   ├── intermediary/           <- Dados temporários ou parcialmente transformados
@@ -112,6 +114,7 @@ A estrutura abaixo descreve o estado atual do repositório. Ela prioriza separa�
 │   ├── 03_modeling/            <- Rotinas algoritmicas e provas de conceito (PoC)
 │   └── 04_statistical_validation/ <- Análises e testes de validação estatística
 ├── scripts/                    <- Scripts auxiliares de automação
+├── site/                       <- Documentação técnica interativa (GitHub Pages)
 ├── src/
 │   ├── processing/             <- Pipeline estrutural que gera datasets base do projeto
 │   ├── pearls/                 <- Feature engineering PEARLS, auditoria e utilitários
@@ -161,6 +164,22 @@ Esse fluxo:
 - gera `data/processed/dataset_pearls.parquet`
 - gera `data/processed/pearls_indicator_status.parquet`
 - gera `data/processed/pearls_indicator_quality.parquet`
+
+## Documentação Online (GitHub Pages)
+
+A documentação técnica interativa do projeto fica isolada em `site/` (HTML, CSS e JavaScript puros, sem etapa de build), separada da documentação acadêmica em Markdown mantida em `docs/`. A publicação automática usa `.github/workflows/pages.yml` (`Settings → Pages → Source: GitHub Actions`).
+
+- [Acessar documentação EWS-PEARLS](https://alexcamargos.github.io/tcc-credit-union-ews-pearls/)
+
+O portal reúne 9 páginas em português do Brasil, 8 diagramas SVG interativos nativos (visão geral e 7 diagramas especializados, com animação de fluxo, zoom/pan, busca de nós, rota direcionada, lente semântica, radar, modo tela cheia e menu de exportação em PNG, JPEG, WebP, SVG e área de transferência), explorador filtrável dos 36 indicadores PEARLS, simulador empírico de limiar da Tabela F.1, busca local (`Ctrl+K`) e alternância entre tema claro e escuro.
+
+Para visualizar localmente:
+
+```bash
+uv run python -m http.server 8000 --directory site
+```
+
+Depois, abra `http://127.0.0.1:8000/` no navegador.
 
 ## Documentação
 
