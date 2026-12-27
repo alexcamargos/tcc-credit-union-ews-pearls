@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Resultados e Explicabilidade TreeSHAP — EWS-PEARLS</title>
-  <meta name="description" content="Comparação XGBoost vs. Regressão Logística no holdout 2022–2024, matrizes de confusão, função de custo 10:1, estabilidade Walk-Forward CV e ranking completo TreeSHAP das 35 features.">
+  <meta name="description" content="Comparação XGBoost vs. Regressão Logística no holdout 2022–2024, matrizes de confusão, função de custo 10:1, estabilidade Walk-Forward CV e ranking completo TreeSHAP das 32 features do modelo.">
   <meta name="color-scheme" content="light dark">
   <script>(function(){try{var t=localStorage.getItem("ews-docs-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,52 +112,50 @@
         <h2 id="pilar-liquidez">Por que a liquidez pesa apenas 6,22% no modelo? <a class="heading-anchor" href="#pilar-liquidez" aria-label="Link para Pilar Liquidez">#</a></h2>
         <div class="callout callout--note">
           <div class="callout-title">Papel estrutural das Centrais e Confederações</div>
-          <p>Centrais e Confederações atuam como câmara de compensação e colchão de liquidez das singulares. A deterioração aparece primeiro na erosão de sobras (<code>pearls_R12</code>, 13,10%), no peso administrativo (<code>pearls_R9</code>, 12,20%) e na descapitalização (<code>pearls_S7_proxy</code>, 4,40%). No caso auditado da Comlurb, o risco estimado atingiu <strong>84,93%</strong> (log-odds de <code>−1,647</code> para <code>+1,729</code>).</p>
+          <p>Centrais e Confederações atuam como câmara de compensação e colchão de liquidez das singulares. A deterioração aparece primeiro na erosão de sobras (<code>pearls_R12</code>, 12,79%), no peso administrativo (<code>pearls_R9</code>, 12,28%) e na descapitalização (<code>pearls_S7_proxy</code>, 4,50%). No caso auditado da Comlurb, o risco estimado atingiu <strong>84,93%</strong> (log-odds de <code>−1,647</code> para <code>+1,729</code>).</p>
         </div>
 
-        <h2 id="ranking-shap">Ranking completo TreeSHAP (35 features avaliadas no Apêndice G) <a class="heading-anchor" href="#ranking-shap" aria-label="Link para Ranking completo TreeSHAP">#</a></h2>
+        <h2 id="ranking-shap">Ranking completo TreeSHAP (32 features do modelo — Apêndice G) <a class="heading-anchor" href="#ranking-shap" aria-label="Link para Ranking completo TreeSHAP">#</a></h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th class="num">#</th><th>Feature</th><th class="center">Pilar</th><th>Indicador</th><th class="num">μ|SHAP|</th><th class="num">Rel. (%)</th><th class="num">Acum. (%)</th></tr></thead>
             <tbody>
-              <tr><td class="num">1</td><td><code>pearls_R12</code></td><td class="center">R</td><td>ROA líquido</td><td class="num">0,3689</td><td class="num">13,10%</td><td class="num">13,10%</td></tr>
-              <tr><td class="num">2</td><td><code>pearls_R9</code></td><td class="center">R</td><td>Desp. adm., pessoal e trib. / Ativo</td><td class="num">0,3422</td><td class="num">12,20%</td><td class="num">25,30%</td></tr>
-              <tr><td class="num">3</td><td><code>pearls_E3</code></td><td class="center">E</td><td>TVM e derivativos / Ativo</td><td class="num">0,2149</td><td class="num">7,60%</td><td class="num">32,90%</td></tr>
-              <tr><td class="num">4</td><td><code>pearls_R5</code></td><td class="center">R</td><td>Custo de captação</td><td class="num">0,1569</td><td class="num">5,60%</td><td class="num">38,50%</td></tr>
-              <tr><td class="num">5</td><td><code>pearls_E7_proxy</code></td><td class="center">E</td><td>PL / Ativo</td><td class="num">0,1550</td><td class="num">5,50%</td><td class="num">44,00%</td></tr>
-              <tr><td class="num">6</td><td><code>pearls_A3_proxy</code></td><td class="center">A</td><td>Financ. de ativos não geradores</td><td class="num">0,1355</td><td class="num">4,80%</td><td class="num">48,80%</td></tr>
-              <tr><td class="num">7</td><td><code>pearls_E5</code></td><td class="center">E</td><td>Depósitos de membros / Ativo</td><td class="num">0,1273</td><td class="num">4,50%</td><td class="num">53,30%</td></tr>
-              <tr><td class="num">8</td><td><code>pearls_S7_proxy</code></td><td class="center">S</td><td>Crescimento do PL</td><td class="num">0,1224</td><td class="num">4,40%</td><td class="num">57,70%</td></tr>
-              <tr><td class="num">9</td><td><code>pearls_S11</code></td><td class="center">S</td><td>Crescimento do Ativo Total</td><td class="num">0,1224</td><td class="num">4,40%</td><td class="num">62,10%</td></tr>
-              <tr><td class="num">10</td><td><code>pearls_R6</code></td><td class="center">R</td><td>Custo de empréstimos e repasses</td><td class="num">0,1219</td><td class="num">4,30%</td><td class="num">66,40%</td></tr>
-              <tr><td class="num">11</td><td><code>pearls_S5</code></td><td class="center">S</td><td>Crescimento dos depósitos</td><td class="num">0,0988</td><td class="num">3,52%</td><td class="num">69,99%</td></tr>
-              <tr><td class="num">12</td><td><code>pearls_R1</code></td><td class="center">R</td><td>Rendimento da carteira de crédito</td><td class="num">0,0953</td><td class="num">3,39%</td><td class="num">73,38%</td></tr>
-              <tr><td class="num">13</td><td><code>pearls_P6_proxy</code></td><td class="center">P</td><td>Margem de solvência ampliada</td><td class="num">0,0915</td><td class="num">3,26%</td><td class="num">76,64%</td></tr>
-              <tr><td class="num">14</td><td><code>pearls_L3</code></td><td class="center">L</td><td>Disponibilidades / Ativo</td><td class="num">0,0856</td><td class="num">3,05%</td><td class="num">79,69%</td></tr>
-              <tr><td class="num">15</td><td><code>pearls_A1_proxy</code></td><td class="center">A</td><td>Provisão / Carteira bruta</td><td class="num">0,0806</td><td class="num">2,87%</td><td class="num">82,56%</td></tr>
-              <tr><td class="num">16</td><td><code>pearls_E1</code></td><td class="center">E</td><td>Empréstimos líquidos / Ativo</td><td class="num">0,0777</td><td class="num">2,77%</td><td class="num">85,33%</td></tr>
-              <tr><td class="num">17</td><td><code>pearls_S1</code></td><td class="center">S</td><td>Crescimento do crédito líquido</td><td class="num">0,0666</td><td class="num">2,37%</td><td class="num">87,70%</td></tr>
-              <tr><td class="num">18</td><td><code>pearls_L2_proxy</code></td><td class="center">L</td><td>Reservas estimadas / Depósitos</td><td class="num">0,0553</td><td class="num">1,97%</td><td class="num">89,67%</td></tr>
-              <tr><td class="num">19</td><td><code>pearls_P4_proxy</code></td><td class="center">P</td><td>Estimativa de baixas (write-offs)</td><td class="num">0,0488</td><td class="num">1,74%</td><td class="num">91,41%</td></tr>
-              <tr><td class="num">20</td><td><code>pearls_R13_proxy</code></td><td class="center">R</td><td>ROE sobre PL médio</td><td class="num">0,0362</td><td class="num">1,29%</td><td class="num">92,70%</td></tr>
-              <tr><td class="num">21</td><td><code>pearls_S6</code></td><td class="center">S</td><td>Crescimento de repasses</td><td class="num">0,0357</td><td class="num">1,27%</td><td class="num">93,97%</td></tr>
-              <tr><td class="num">22</td><td><code>pearls_L1</code></td><td class="center">L</td><td>Liquidez imediata / Depósitos</td><td class="num">0,0336</td><td class="num">1,20%</td><td class="num">95,17%</td></tr>
-              <tr><td class="num">23</td><td><code>pearls_P1</code></td><td class="center">P</td><td>Cobertura inadimplência &gt; 12m</td><td class="num">0,0262</td><td class="num">0,93%</td><td class="num">96,10%</td></tr>
-              <tr><td class="num">24</td><td><code>pearls_E6</code></td><td class="center">E</td><td>Repasses / Ativo</td><td class="num">0,0251</td><td class="num">0,89%</td><td class="num">96,99%</td></tr>
-              <tr><td class="num">25</td><td><code>pearls_S3</code></td><td class="center">S</td><td>Crescimento de TVM</td><td class="num">0,0236</td><td class="num">0,84%</td><td class="num">97,83%</td></tr>
-              <tr><td class="num">26</td><td><code>pearls_R8</code></td><td class="center">R</td><td>Resultado de intermediação ajust.</td><td class="num">0,0164</td><td class="num">0,58%</td><td class="num">98,41%</td></tr>
-              <tr><td class="num">27</td><td><code>pearls_R3</code></td><td class="center">R</td><td>Rendimento de TVM</td><td class="num">0,0128</td><td class="num">0,46%</td><td class="num">98,87%</td></tr>
-              <tr><td class="num">28</td><td><code>pearls_A2</code></td><td class="center">A</td><td>Ativos não geradores / Ativo</td><td class="num">0,0096</td><td class="num">0,34%</td><td class="num">99,21%</td></tr>
-              <tr><td class="num">29</td><td><code>pearls_P2</code></td><td class="center">P</td><td>Cobertura inadimplência 1–12m</td><td class="num">0,0089</td><td class="num">0,32%</td><td class="num">99,53%</td></tr>
-              <tr><td class="num">30</td><td><code>pearls_R10</code></td><td class="center">R</td><td>Provisão DRE / Ativo médio</td><td class="num">0,0076</td><td class="num">0,27%</td><td class="num">99,80%</td></tr>
-              <tr><td class="num">31</td><td><code>pearls_E2</code></td><td class="center">E</td><td>Aplicações interfinanceiras / Ativo</td><td class="num">0,0028</td><td class="num">0,10%</td><td class="num">99,90%</td></tr>
-              <tr><td class="num">32</td><td><code>pearls_S2</code></td><td class="center">S</td><td>Crescimento aplic. interfinanceiras</td><td class="num">0,0025</td><td class="num">0,09%</td><td class="num">99,99%</td></tr>
-              <tr><td class="num">33</td><td><code>pearls_R2</code></td><td class="center">R</td><td>Rendimento aplic. interfinanceiras</td><td class="num">0,0005</td><td class="num">0,02%</td><td class="num">100,00%</td></tr>
+              <tr><td class="num">1</td><td><code>pearls_R12</code></td><td class="center">R</td><td>ROA líquido</td><td class="num">0,3592</td><td class="num">12,79%</td><td class="num">12,79%</td></tr>
+              <tr><td class="num">2</td><td><code>pearls_R9</code></td><td class="center">R</td><td>Desp. adm., pessoal e trib. / Ativo</td><td class="num">0,3449</td><td class="num">12,28%</td><td class="num">25,07%</td></tr>
+              <tr><td class="num">3</td><td><code>pearls_E3</code></td><td class="center">E</td><td>TVM e derivativos / Ativo</td><td class="num">0,2201</td><td class="num">7,84%</td><td class="num">32,91%</td></tr>
+              <tr><td class="num">4</td><td><code>pearls_R5</code></td><td class="center">R</td><td>Custo de captação</td><td class="num">0,1595</td><td class="num">5,68%</td><td class="num">38,59%</td></tr>
+              <tr><td class="num">5</td><td><code>pearls_E7_proxy</code></td><td class="center">E</td><td>PL / Ativo</td><td class="num">0,1560</td><td class="num">5,56%</td><td class="num">44,15%</td></tr>
+              <tr><td class="num">6</td><td><code>pearls_A3_proxy</code></td><td class="center">A</td><td>Financ. de ativos não geradores</td><td class="num">0,1363</td><td class="num">4,85%</td><td class="num">49,00%</td></tr>
+              <tr><td class="num">7</td><td><code>pearls_S7_proxy</code></td><td class="center">S</td><td>Crescimento do PL</td><td class="num">0,1263</td><td class="num">4,50%</td><td class="num">53,50%</td></tr>
+              <tr><td class="num">8</td><td><code>pearls_R6</code></td><td class="center">R</td><td>Custo de empréstimos e repasses</td><td class="num">0,1225</td><td class="num">4,36%</td><td class="num">57,86%</td></tr>
+              <tr><td class="num">9</td><td><code>pearls_E5</code></td><td class="center">E</td><td>Depósitos de membros / Ativo</td><td class="num">0,1221</td><td class="num">4,35%</td><td class="num">62,20%</td></tr>
+              <tr><td class="num">10</td><td><code>pearls_S11</code></td><td class="center">S</td><td>Crescimento do Ativo Total</td><td class="num">0,1196</td><td class="num">4,26%</td><td class="num">66,46%</td></tr>
+              <tr><td class="num">11</td><td><code>pearls_S1</code></td><td class="center">S</td><td>Crescimento do crédito líquido</td><td class="num">0,1079</td><td class="num">3,84%</td><td class="num">70,30%</td></tr>
+              <tr><td class="num">12</td><td><code>pearls_R13_proxy</code></td><td class="center">R</td><td>ROE sobre PL médio</td><td class="num">0,0976</td><td class="num">3,48%</td><td class="num">73,78%</td></tr>
+              <tr><td class="num">13</td><td><code>pearls_P6_proxy</code></td><td class="center">P</td><td>Margem de solvência ampliada</td><td class="num">0,0918</td><td class="num">3,27%</td><td class="num">77,05%</td></tr>
+              <tr><td class="num">14</td><td><code>pearls_S3</code></td><td class="center">S</td><td>Crescimento de TVM</td><td class="num">0,0911</td><td class="num">3,24%</td><td class="num">80,29%</td></tr>
+              <tr><td class="num">15</td><td><code>pearls_P4_proxy</code></td><td class="center">P</td><td>Estimativa de baixas (write-offs)</td><td class="num">0,0838</td><td class="num">2,98%</td><td class="num">83,27%</td></tr>
+              <tr><td class="num">16</td><td><code>pearls_L3</code></td><td class="center">L</td><td>Disponibilidades / Ativo</td><td class="num">0,0769</td><td class="num">2,74%</td><td class="num">86,01%</td></tr>
+              <tr><td class="num">17</td><td><code>pearls_L1</code></td><td class="center">L</td><td>Liquidez imediata / Depósitos</td><td class="num">0,0695</td><td class="num">2,47%</td><td class="num">88,48%</td></tr>
+              <tr><td class="num">18</td><td><code>pearls_E6</code></td><td class="center">E</td><td>Repasses / Ativo</td><td class="num">0,0666</td><td class="num">2,37%</td><td class="num">90,86%</td></tr>
+              <tr><td class="num">19</td><td><code>pearls_A1_proxy</code></td><td class="center">A</td><td>Provisão / Carteira bruta</td><td class="num">0,0453</td><td class="num">1,61%</td><td class="num">92,47%</td></tr>
+              <tr><td class="num">20</td><td><code>pearls_A2</code></td><td class="center">A</td><td>Ativos não geradores / Ativo</td><td class="num">0,0447</td><td class="num">1,59%</td><td class="num">94,06%</td></tr>
+              <tr><td class="num">21</td><td><code>pearls_R11</code></td><td class="center">R</td><td>Resultado não operacional / Ativo</td><td class="num">0,0390</td><td class="num">1,39%</td><td class="num">95,45%</td></tr>
+              <tr><td class="num">22</td><td><code>pearls_E1</code></td><td class="center">E</td><td>Empréstimos líquidos / Ativo</td><td class="num">0,0360</td><td class="num">1,28%</td><td class="num">96,73%</td></tr>
+              <tr><td class="num">23</td><td><code>pearls_L2_proxy</code></td><td class="center">L</td><td>Reservas estimadas / Depósitos</td><td class="num">0,0283</td><td class="num">1,01%</td><td class="num">97,74%</td></tr>
+              <tr><td class="num">24</td><td><code>pearls_R10</code></td><td class="center">R</td><td>Provisão DRE / Ativo médio</td><td class="num">0,0215</td><td class="num">0,77%</td><td class="num">98,50%</td></tr>
+              <tr><td class="num">25</td><td><code>pearls_S2</code></td><td class="center">S</td><td>Crescimento aplic. interfinanceiras</td><td class="num">0,0138</td><td class="num">0,49%</td><td class="num">99,00%</td></tr>
+              <tr><td class="num">26</td><td><code>pearls_S5</code></td><td class="center">S</td><td>Crescimento dos depósitos</td><td class="num">0,0122</td><td class="num">0,44%</td><td class="num">99,43%</td></tr>
+              <tr><td class="num">27</td><td><code>pearls_R1</code></td><td class="center">R</td><td>Rendimento da carteira de crédito</td><td class="num">0,0062</td><td class="num">0,22%</td><td class="num">99,65%</td></tr>
+              <tr><td class="num">28</td><td><code>pearls_R8</code></td><td class="center">R</td><td>Resultado de intermediação ajust.</td><td class="num">0,0043</td><td class="num">0,15%</td><td class="num">99,81%</td></tr>
+              <tr><td class="num">29</td><td><code>pearls_E2</code></td><td class="center">E</td><td>Aplicações interfinanceiras / Ativo</td><td class="num">0,0032</td><td class="num">0,11%</td><td class="num">99,92%</td></tr>
+              <tr><td class="num">30</td><td><code>pearls_S6</code></td><td class="center">S</td><td>Crescimento de repasses</td><td class="num">0,0022</td><td class="num">0,08%</td><td class="num">100,00%</td></tr>
               <tr><td class="num">—</td><td><code>pearls_E4</code></td><td class="center">E</td><td>Investimentos não financeiros</td><td class="num">0,0000</td><td class="num">0,00%</td><td class="num">100,00%</td></tr>
               <tr><td class="num">—</td><td><code>pearls_S4</code></td><td class="center">S</td><td>Cresc. invest. não financeiros</td><td class="num">0,0000</td><td class="num">0,00%</td><td class="num">100,00%</td></tr>
             </tbody>
           </table>
         </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Os 4 indicadores canônicos <code>pearls_P1</code>, <code>pearls_P2</code>, <code>pearls_R2</code> e <code>pearls_R3</code> permanecem 100% nulos (<code>blocked</code>) no IF.Data público e são descartados pelo <code>CleanFeaturesTransformer</code> antes do treinamento do XGBoost.</p>
 
         <nav class="page-pager" aria-label="Navegação entre páginas">
           <a class="pager-link" href="modelagem.html"><span class="pager-dir">← Anterior</span><span class="pager-title">Modelagem e Optuna</span></a>
@@ -177,7 +175,7 @@
         <li><a class="toc-link" href="#walk-forward">Walk-Forward CV</a></li>
         <li><a class="toc-link" href="#shap-pilares">SHAP por pilar</a></li>
         <li><a class="toc-link" href="#pilar-liquidez">Pilar L (Liquidez)</a></li>
-        <li><a class="toc-link" href="#ranking-shap">Ranking 35 features</a></li>
+        <li><a class="toc-link" href="#ranking-shap">Ranking 32 features</a></li>
       </ul>
     </aside>
   </div>
