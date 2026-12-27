@@ -22,7 +22,7 @@
 
 ## 4. Normalização de sinal de provisões
 
-**Decisão:** quando a mediana da provisão vem negativa, o pipeline converte a coluna para magnitude positiva antes das fórmulas.
+**Decisão:** quando a mediana das provisões (`provisao_operacoes_de_credito` e `provisao_arrendamento_mercantil`) vem negativa, o pipeline converte cada coluna para magnitude positiva antes das fórmulas.
 
 **Motivo:** os cálculos usam expressões do tipo `carteira - provisão`; a semântica fica mais estável ao padronizar a convenção contábil no pré-processamento.
 
@@ -62,7 +62,7 @@
 
 ## 10. CLI oficial de orquestração de modelagem
 
-**Decisão:** expor uma CLI oficial para orquestração em `uv run orchestration`.
+**Decisão:** expor uma CLI oficial para orquestração em `uv run orchestration` (com alias `uv run tcc-orchestration`).
 
 **Motivo:** a camada de modelagem já estabilizou o suficiente para uso operacional sem notebooks, incluindo tuning, calibração de threshold e consolidação de artefatos.
 
@@ -115,3 +115,33 @@
 **Decisão:** a orquestração não assume mais que o melhor trial do Optuna sempre conseguirá refit no conjunto final.
 
 **Motivo:** no `GAM`, um trial pode pontuar no tuning e ainda falhar no refit final; o orquestrador deve tentar o próximo trial estável antes de abortar o cenário.
+
+## 19. Corte temporal em 2024 pela Resolução CMN nº 4.966/2021
+
+**Decisão:** encerrar o painel histórico em `2024-Q4` (início em `2000-Q1`).
+
+**Motivo:** a Resolução CMN nº 4.966/2021 entrou em vigor em 1º de janeiro de 2025, migrando o COSIF para o modelo de perda esperada (IFRS 9). Misturar dados posteriores sem harmonização retroativa introduziria quebra estrutural nas provisões.
+
+## 20. Desbalanceamento sem SMOTE e custo assimétrico 10:1
+
+**Decisão:** tratar a classe rara com pesos de classe (`class_weight='balanced'`), `scale_pos_weight` e calibração de limiar orientada a custo (`cost_ratio = 10.0`), sem gerar amostras sintéticas com SMOTE por padrão.
+
+**Motivo:** em painéis temporais de risco financeiro, oversampling sintético pode criar padrões artificiais entre trimestres; a penalização assimétrica `10·FN + 1·FP` reflete diretamente a prioridade prudencial.
+
+## 21. Fallback automático CUDA para CPU no XGBoost
+
+**Decisão:** resolver o dispositivo do XGBoost via `resolve_xgboost_extra_params()` respeitando `TCC_XGB_DEVICE`, disponibilidade de build CUDA e GPU visível, com fallback em tempo de execução para CPU dentro de `GPUXGBoostClassifier.fit()`.
+
+**Motivo:** garante execução contínua em máquinas de desenvolvimento, servidores com GPU e ambientes CI sem CUDA.
+
+## 22. Bundles de reprodutibilidade opt-in com SHA-256
+
+**Decisão:** disponibilizar `--save-reproducibility-artifacts` (`src/modeling/orchestration/reproducibility.py`) de forma opt-in.
+
+**Motivo:** evita gravar centenas de MB de splits/modelos em execuções exploratórias rápidas, mas permite congelar `model_final.pkl`, `model_for_threshold.pkl`, splits, predições e `manifest.json` com hashes SHA-256 nos experimentos finais.
+
+## 23. Portal HTML isolado em `site/` com deploy via GitHub Actions
+
+**Decisão:** manter a documentação interativa (HTML, CSS e JavaScript puros, com diagramas SVG nativos) em `site/`, separada da documentação Markdown em `docs/`, com publicação automática via `.github/workflows/pages.yml`.
+
+**Motivo:** elimina etapa de build de framework estático, preserva independência dos textos acadêmicos do TCC e garante inspeção interativa reproduzível.
