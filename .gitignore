@@ -124,6 +124,9 @@ ehthumbs.db
 # Add any additional files and directories you want to ignore in your project.
 
 /data/
+/scratch/
+.pytest-tmp/
+.pytest-tmp-codex/
 notebook/**/outputs/
 scripts/scratch/*.png
 scripts/scratch/*.jpg
